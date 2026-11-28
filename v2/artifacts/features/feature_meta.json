@@ -1,0 +1,211 @@
+{
+  "clean_db": "C:\\Users\\sujit\\.gemini\\antigravity\\scratch\\servicepulse-ai\\v2\\db\\processed\\servicepulse_v2_clean.db",
+  "features_path": "C:\\Users\\sujit\\.gemini\\antigravity\\scratch\\servicepulse-ai\\v2\\artifacts\\features\\features_v2.csv.gz",
+  "elapsed_seconds": 66.37,
+  "mature_windows": 135149,
+  "unique_customers": 25000,
+  "total_predictors": 59,
+  "features_per_family": {
+    "customer_behaviour": 9,
+    "financial_behaviour": 13,
+    "vehicle_behaviour": 12,
+    "engagement": 9,
+    "service_experience": 6,
+    "dealership_temporal_context": 10
+  },
+  "chronological_splits": {
+    "train": {
+      "target_windows": 74915,
+      "unique_customers": 25000,
+      "date_range": [
+        "2023-04-01",
+        "2024-06-30"
+      ],
+      "skip_rate": 0.6152
+    },
+    "validation": {
+      "target_windows": 20586,
+      "unique_customers": 19123,
+      "date_range": [
+        "2024-07-01",
+        "2024-10-31"
+      ],
+      "skip_rate": 0.6724
+    },
+    "calibration": {
+      "target_windows": 14911,
+      "unique_customers": 14160,
+      "date_range": [
+        "2024-11-01",
+        "2025-01-31"
+      ],
+      "skip_rate": 0.6747
+    },
+    "test": {
+      "target_windows": 24737,
+      "unique_customers": 21996,
+      "date_range": [
+        "2025-02-01",
+        "2025-07-01"
+      ],
+      "skip_rate": 0.6919
+    }
+  },
+  "train_test_customer_overlap": {
+    "overlap_customers": 21996,
+    "pct_of_test_customers": 100.0
+  },
+  "cold_start_splits": {
+    "train": {
+      "target_windows": 74365,
+      "unique_customers": 13750
+    },
+    "validation": {
+      "target_windows": 20331,
+      "unique_customers": 3750
+    },
+    "calibration": {
+      "target_windows": 13537,
+      "unique_customers": 2500
+    },
+    "test": {
+      "target_windows": 26916,
+      "unique_customers": 5000
+    }
+  },
+  "missingness_summary": {
+    "days_since_last_service": {
+      "missing_count": 58966,
+      "missing_pct": 43.63
+    },
+    "mean_service_interval": {
+      "missing_count": 96573,
+      "missing_pct": 71.46
+    },
+    "std_service_interval": {
+      "missing_count": 118155,
+      "missing_pct": 87.43
+    },
+    "repeat_visit_rate": {
+      "missing_count": 58966,
+      "missing_pct": 43.63
+    },
+    "historical_no_show_rate": {
+      "missing_count": 52090,
+      "missing_pct": 38.54
+    },
+    "cancellation_rate": {
+      "missing_count": 52090,
+      "missing_pct": 38.54
+    },
+    "avg_invoice_value": {
+      "missing_count": 59527,
+      "missing_pct": 44.05
+    },
+    "total_historical_spend": {
+      "missing_count": 59527,
+      "missing_pct": 44.05
+    },
+    "discount_dependency_rate": {
+      "missing_count": 59527,
+      "missing_pct": 44.05
+    },
+    "price_sensitivity_proxy": {
+      "missing_count": 58966,
+      "missing_pct": 43.63
+    },
+    "declined_job_value_total": {
+      "missing_count": 58966,
+      "missing_pct": 43.63
+    },
+    "invoice_cv": {
+      "missing_count": 97223,
+      "missing_pct": 71.94
+    },
+    "spend_share_oil_filters": {
+      "missing_count": 58966,
+      "missing_pct": 43.63
+    },
+    "spend_share_brakes": {
+      "missing_count": 58966,
+      "missing_pct": 43.63
+    },
+    "spend_share_tyres": {
+      "missing_count": 58966,
+      "missing_pct": 43.63
+    },
+    "spend_share_battery": {
+      "missing_count": 58966,
+      "missing_pct": 43.63
+    },
+    "spend_share_ac_service": {
+      "missing_count": 58966,
+      "missing_pct": 43.63
+    },
+    "spend_share_belts_hoses": {
+      "missing_count": 58966,
+      "missing_pct": 43.63
+    },
+    "completed_line_price_surprise_rate": {
+      "missing_count": 58966,
+      "missing_pct": 43.63
+    },
+    "vehicle_age": {
+      "missing_count": 5703,
+      "missing_pct": 4.22
+    },
+    "odometer_imputed": {
+      "missing_count": 67795,
+      "missing_pct": 50.16
+    },
+    "km_per_day_rate": {
+      "missing_count": 105056,
+      "missing_pct": 77.73
+    },
+    "reminder_open_rate": {
+      "missing_count": 29402,
+      "missing_pct": 21.76
+    },
+    "reminder_booking_conversion": {
+      "missing_count": 29402,
+      "missing_pct": 21.76
+    },
+    "mean_response_delay_days": {
+      "missing_count": 46883,
+      "missing_pct": 34.69
+    },
+    "reschedule_rate": {
+      "missing_count": 52090,
+      "missing_pct": 38.54
+    },
+    "mean_csat_score": {
+      "missing_count": 103117,
+      "missing_pct": 76.3
+    },
+    "has_feedback_rate": {
+      "missing_count": 58966,
+      "missing_pct": 43.63
+    },
+    "complaint_rate": {
+      "missing_count": 98283,
+      "missing_pct": 72.72
+    },
+    "advisor_continuity_rate": {
+      "missing_count": 96573,
+      "missing_pct": 71.46
+    },
+    "ro_delay_rate": {
+      "missing_count": 58966,
+      "missing_pct": 43.63
+    },
+    "repeat_repair_rate": {
+      "missing_count": 58966,
+      "missing_pct": 43.63
+    },
+    "advisor_workload_14d": {
+      "missing_count": 58966,
+      "missing_pct": 43.63
+    }
+  },
+  "point_in_time_rule": "event_ts < observation_date AND recorded_ts < observation_date"
+}

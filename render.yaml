@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: servicepulse-ai-v2
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v2/health
+    envVars:
+      - key: SP_V2_CORS_ORIGINS
+        value: "*"

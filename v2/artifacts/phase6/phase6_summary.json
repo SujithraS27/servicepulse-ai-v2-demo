@@ -1,0 +1,532 @@
+{
+  "elapsed_seconds": 208.61,
+  "baselines_test": {
+    "majority_always_skip": {
+      "accuracy": 0.6979,
+      "f1": 0.8221,
+      "pr_auc": 0.6979,
+      "roc_auc": 0.5
+    },
+    "minority_always_return": {
+      "accuracy": 0.3021,
+      "f1": 0.0,
+      "pr_auc": 0.6979,
+      "roc_auc": 0.5
+    },
+    "simple_rule_expired_or_stale": {
+      "accuracy": 0.7224
+    }
+  },
+  "probability_separation_seed42": {
+    "logistic_regression": {
+      "mean_skip": 0.706,
+      "std_skip": 0.153,
+      "mean_return": 0.5818,
+      "std_return": 0.1723,
+      "mean_separation": 0.1242
+    },
+    "random_forest": {
+      "mean_skip": 0.7252,
+      "std_skip": 0.1467,
+      "mean_return": 0.5988,
+      "std_return": 0.1642,
+      "mean_separation": 0.1264
+    },
+    "xgboost": {
+      "mean_skip": 0.7162,
+      "std_skip": 0.1488,
+      "mean_return": 0.5929,
+      "std_return": 0.1574,
+      "mean_separation": 0.1233
+    },
+    "lightgbm": {
+      "mean_skip": 0.7204,
+      "std_skip": 0.1513,
+      "mean_return": 0.5958,
+      "std_return": 0.1644,
+      "mean_separation": 0.1247
+    },
+    "catboost": {
+      "mean_skip": 0.7215,
+      "std_skip": 0.1503,
+      "mean_return": 0.5915,
+      "std_return": 0.1671,
+      "mean_separation": 0.13
+    }
+  },
+  "error_profile_catboost_seed42": {
+    "TP": {
+      "count": 5690,
+      "warranty_active_pct": 16.7,
+      "missing_ro_history_pct": 26.5,
+      "mean_vehicle_age": 5.71,
+      "mean_days_to_warranty_expiry": -903.7,
+      "mean_service_freq_12m": 0.67
+    },
+    "TN": {
+      "count": 461,
+      "warranty_active_pct": 100.0,
+      "missing_ro_history_pct": 0.0,
+      "mean_vehicle_age": 1.94,
+      "mean_days_to_warranty_expiry": 493.8,
+      "mean_service_freq_12m": 1.87
+    },
+    "FP": {
+      "count": 2154,
+      "warranty_active_pct": 42.66,
+      "missing_ro_history_pct": 8.77,
+      "mean_vehicle_age": 4.22,
+      "mean_days_to_warranty_expiry": -353.7,
+      "mean_service_freq_12m": 1.04
+    },
+    "FN": {
+      "count": 352,
+      "warranty_active_pct": 100.0,
+      "missing_ro_history_pct": 0.0,
+      "mean_vehicle_age": 1.97,
+      "mean_days_to_warranty_expiry": 480.2,
+      "mean_service_freq_12m": 1.83
+    }
+  },
+  "threshold_sensitivity_val": [
+    {
+      "threshold": 0.2,
+      "precision": 0.6673,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "f1": 0.8004,
+      "fpr": 1.0,
+      "fnr": 0.0,
+      "accuracy": 0.6673
+    },
+    {
+      "threshold": 0.3,
+      "precision": 0.6673,
+      "recall": 0.9996,
+      "specificity": 0.0004,
+      "f1": 0.8003,
+      "fpr": 0.9996,
+      "fnr": 0.0004,
+      "accuracy": 0.6671
+    },
+    {
+      "threshold": 0.4,
+      "precision": 0.6766,
+      "recall": 0.9798,
+      "specificity": 0.0609,
+      "f1": 0.8005,
+      "fpr": 0.9391,
+      "fnr": 0.0202,
+      "accuracy": 0.6741
+    },
+    {
+      "threshold": 0.42,
+      "precision": 0.6869,
+      "recall": 0.9648,
+      "specificity": 0.1181,
+      "f1": 0.8025,
+      "fpr": 0.8819,
+      "fnr": 0.0352,
+      "accuracy": 0.6831
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.7452,
+      "recall": 0.8402,
+      "specificity": 0.4239,
+      "f1": 0.7899,
+      "fpr": 0.5761,
+      "fnr": 0.1598,
+      "accuracy": 0.7017
+    },
+    {
+      "threshold": 0.6,
+      "precision": 0.779,
+      "recall": 0.7547,
+      "specificity": 0.5707,
+      "f1": 0.7667,
+      "fpr": 0.4293,
+      "fnr": 0.2453,
+      "accuracy": 0.6935
+    },
+    {
+      "threshold": 0.7,
+      "precision": 0.7986,
+      "recall": 0.6871,
+      "specificity": 0.6525,
+      "f1": 0.7387,
+      "fpr": 0.3475,
+      "fnr": 0.3129,
+      "accuracy": 0.6756
+    },
+    {
+      "threshold": 0.8,
+      "precision": 0.8619,
+      "recall": 0.3907,
+      "specificity": 0.8744,
+      "f1": 0.5376,
+      "fpr": 0.1256,
+      "fnr": 0.6093,
+      "accuracy": 0.5516
+    }
+  ],
+  "ablation_5seed_summary": {
+    "full_59": {
+      "n_features": 59,
+      "pr_auc_mean": 0.8482,
+      "pr_auc_std": 0.002,
+      "delta_pr_auc": 0.0,
+      "roc_auc_mean": 0.722,
+      "roc_auc_std": 0.0019,
+      "delta_roc_auc": 0.0,
+      "brier_mean": 0.1872,
+      "accuracy_mean": 0.7025,
+      "f1_mean": 0.8218
+    },
+    "drop_customer_behaviour": {
+      "n_features": 50,
+      "pr_auc_mean": 0.8497,
+      "pr_auc_std": 0.0008,
+      "delta_pr_auc": 0.0015,
+      "roc_auc_mean": 0.7227,
+      "roc_auc_std": 0.0004,
+      "delta_roc_auc": 0.0007,
+      "brier_mean": 0.1869,
+      "accuracy_mean": 0.7022,
+      "f1_mean": 0.8225
+    },
+    "drop_dealership_temporal_context": {
+      "n_features": 49,
+      "pr_auc_mean": 0.8488,
+      "pr_auc_std": 0.0006,
+      "delta_pr_auc": 0.0006,
+      "roc_auc_mean": 0.7233,
+      "roc_auc_std": 0.0008,
+      "delta_roc_auc": 0.0013,
+      "brier_mean": 0.1869,
+      "accuracy_mean": 0.7004,
+      "f1_mean": 0.8222
+    },
+    "drop_engagement": {
+      "n_features": 50,
+      "pr_auc_mean": 0.8432,
+      "pr_auc_std": 0.0015,
+      "delta_pr_auc": -0.005,
+      "roc_auc_mean": 0.72,
+      "roc_auc_std": 0.0007,
+      "delta_roc_auc": -0.002,
+      "brier_mean": 0.1885,
+      "accuracy_mean": 0.7032,
+      "f1_mean": 0.822
+    },
+    "drop_financial_behaviour": {
+      "n_features": 46,
+      "pr_auc_mean": 0.8476,
+      "pr_auc_std": 0.001,
+      "delta_pr_auc": -0.0006,
+      "roc_auc_mean": 0.7216,
+      "roc_auc_std": 0.0025,
+      "delta_roc_auc": -0.0004,
+      "brier_mean": 0.1866,
+      "accuracy_mean": 0.7038,
+      "f1_mean": 0.8209
+    },
+    "drop_service_experience": {
+      "n_features": 53,
+      "pr_auc_mean": 0.8478,
+      "pr_auc_std": 0.0017,
+      "delta_pr_auc": -0.0004,
+      "roc_auc_mean": 0.7221,
+      "roc_auc_std": 0.0009,
+      "delta_roc_auc": 0.0001,
+      "brier_mean": 0.1871,
+      "accuracy_mean": 0.7014,
+      "f1_mean": 0.8212
+    },
+    "drop_vehicle_behaviour": {
+      "n_features": 47,
+      "pr_auc_mean": 0.822,
+      "pr_auc_std": 0.0014,
+      "delta_pr_auc": -0.0263,
+      "roc_auc_mean": 0.6665,
+      "roc_auc_std": 0.0027,
+      "delta_roc_auc": -0.0555,
+      "brier_mean": 0.2024,
+      "accuracy_mean": 0.6981,
+      "f1_mean": 0.8219
+    }
+  },
+  "cold_start_5seed_summary": {
+    "logistic_regression": {
+      "pr_auc": {
+        "mean": 0.8082,
+        "std": 0.0
+      },
+      "roc_auc": {
+        "mean": 0.7049,
+        "std": 0.0
+      },
+      "brier": {
+        "mean": 0.2004,
+        "std": 0.0
+      },
+      "log_loss": {
+        "mean": 0.5856,
+        "std": 0.0001
+      },
+      "ece_10bin": {
+        "mean": 0.0168,
+        "std": 0.0016
+      },
+      "accuracy": {
+        "mean": 0.6612,
+        "std": 0.0014
+      },
+      "f1": {
+        "mean": 0.7919,
+        "std": 0.0004
+      },
+      "precision": {
+        "mean": 0.6616,
+        "std": 0.0013
+      },
+      "recall": {
+        "mean": 0.9863,
+        "std": 0.0017
+      },
+      "specificity": {
+        "mean": 0.0471,
+        "std": 0.0072
+      }
+    },
+    "random_forest": {
+      "pr_auc": {
+        "mean": 0.8096,
+        "std": 0.0003
+      },
+      "roc_auc": {
+        "mean": 0.7056,
+        "std": 0.0002
+      },
+      "brier": {
+        "mean": 0.1996,
+        "std": 0.0001
+      },
+      "log_loss": {
+        "mean": 0.5836,
+        "std": 0.0002
+      },
+      "ece_10bin": {
+        "mean": 0.0118,
+        "std": 0.0024
+      },
+      "accuracy": {
+        "mean": 0.6621,
+        "std": 0.0034
+      },
+      "f1": {
+        "mean": 0.7897,
+        "std": 0.001
+      },
+      "precision": {
+        "mean": 0.6659,
+        "std": 0.0053
+      },
+      "recall": {
+        "mean": 0.9703,
+        "std": 0.0132
+      },
+      "specificity": {
+        "mean": 0.08,
+        "std": 0.0343
+      }
+    },
+    "xgboost": {
+      "pr_auc": {
+        "mean": 0.8121,
+        "std": 0.0005
+      },
+      "roc_auc": {
+        "mean": 0.7088,
+        "std": 0.0005
+      },
+      "brier": {
+        "mean": 0.1992,
+        "std": 0.0001
+      },
+      "log_loss": {
+        "mean": 0.5824,
+        "std": 0.0003
+      },
+      "ece_10bin": {
+        "mean": 0.011,
+        "std": 0.0024
+      },
+      "accuracy": {
+        "mean": 0.6581,
+        "std": 0.0028
+      },
+      "f1": {
+        "mean": 0.7916,
+        "std": 0.0003
+      },
+      "precision": {
+        "mean": 0.6581,
+        "std": 0.0034
+      },
+      "recall": {
+        "mean": 0.9932,
+        "std": 0.0069
+      },
+      "specificity": {
+        "mean": 0.025,
+        "std": 0.0212
+      }
+    },
+    "lightgbm": {
+      "pr_auc": {
+        "mean": 0.8118,
+        "std": 0.0012
+      },
+      "roc_auc": {
+        "mean": 0.7073,
+        "std": 0.0004
+      },
+      "brier": {
+        "mean": 0.1996,
+        "std": 0.0001
+      },
+      "log_loss": {
+        "mean": 0.5834,
+        "std": 0.0003
+      },
+      "ece_10bin": {
+        "mean": 0.0096,
+        "std": 0.0013
+      },
+      "accuracy": {
+        "mean": 0.6606,
+        "std": 0.0045
+      },
+      "f1": {
+        "mean": 0.791,
+        "std": 0.0006
+      },
+      "precision": {
+        "mean": 0.6622,
+        "std": 0.0063
+      },
+      "recall": {
+        "mean": 0.9822,
+        "std": 0.0147
+      },
+      "specificity": {
+        "mean": 0.0532,
+        "std": 0.0405
+      }
+    },
+    "catboost": {
+      "pr_auc": {
+        "mean": 0.8116,
+        "std": 0.0009
+      },
+      "roc_auc": {
+        "mean": 0.7094,
+        "std": 0.0009
+      },
+      "brier": {
+        "mean": 0.199,
+        "std": 0.0002
+      },
+      "log_loss": {
+        "mean": 0.582,
+        "std": 0.0005
+      },
+      "ece_10bin": {
+        "mean": 0.0146,
+        "std": 0.0018
+      },
+      "accuracy": {
+        "mean": 0.6591,
+        "std": 0.0057
+      },
+      "f1": {
+        "mean": 0.7912,
+        "std": 0.0012
+      },
+      "precision": {
+        "mean": 0.6601,
+        "std": 0.0071
+      },
+      "recall": {
+        "mean": 0.9875,
+        "std": 0.0152
+      },
+      "specificity": {
+        "mean": 0.0387,
+        "std": 0.0443
+      }
+    }
+  },
+  "v1_v2_common_22_paired_mean": {
+    "v1_pr_auc": 0.8438,
+    "v2_common_pr_auc": 0.8438,
+    "delta_pr_auc": 0.0,
+    "v1_roc_auc": 0.7163,
+    "v2_common_roc_auc": 0.7163,
+    "delta_roc_auc": 0.0
+  },
+  "v1_v2_expanded_paired_ci95_seed42": {
+    "logistic_regression": {
+      "delta_pr_auc": {
+        "mean": 0.014582111275325075,
+        "ci_low": 0.007723433013158037,
+        "ci_high": 0.02266818264387433
+      },
+      "delta_roc_auc": {
+        "mean": 0.012365021672747634,
+        "ci_low": 0.0052202612383464575,
+        "ci_high": 0.019830289996244945
+      },
+      "delta_brier": {
+        "mean": -0.003576939565270234,
+        "ci_low": -0.005296439827884115,
+        "ci_high": -0.0019998863107155056
+      }
+    },
+    "xgboost": {
+      "delta_pr_auc": {
+        "mean": 0.005614321655384081,
+        "ci_low": 0.0008348183378133173,
+        "ci_high": 0.010178072958537659
+      },
+      "delta_roc_auc": {
+        "mean": 0.007349811768979433,
+        "ci_low": 0.001846627288651162,
+        "ci_high": 0.013121527846902927
+      },
+      "delta_brier": {
+        "mean": -0.003850242698383846,
+        "ci_low": -0.005206566842181058,
+        "ci_high": -0.0024783863414207046
+      }
+    },
+    "catboost": {
+      "delta_pr_auc": {
+        "mean": 0.002346258389166062,
+        "ci_low": -0.0016472394314774458,
+        "ci_high": 0.006223603473569145
+      },
+      "delta_roc_auc": {
+        "mean": 0.005486426555879098,
+        "ci_low": 0.00035415009758867365,
+        "ci_high": 0.010221354804983315
+      },
+      "delta_brier": {
+        "mean": -0.003912270388230009,
+        "ci_low": -0.005196300607944881,
+        "ci_high": -0.0026740887113668797
+      }
+    }
+  }
+}

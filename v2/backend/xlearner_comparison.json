@@ -1,0 +1,210 @@
+{
+  "five_seed_summary": {
+    "t_learner": {
+      "proof_flex_slot": {
+        "auqc_booked": {
+          "mean": -3.0018,
+          "std": 9.3861
+        },
+        "overall_gain_booked": {
+          "mean": 315.6577,
+          "std": 0.0
+        },
+        "pearson_r": {
+          "mean": 0.2119,
+          "std": 0.0349
+        },
+        "top_decile_true_uplift": {
+          "mean": 0.0708,
+          "std": 0.0027
+        },
+        "mean_pred_uplift": {
+          "mean": 0.0563,
+          "std": 0.0042
+        }
+      },
+      "discount": {
+        "auqc_booked": {
+          "mean": 22.5555,
+          "std": 6.6594
+        },
+        "overall_gain_booked": {
+          "mean": 416.5158,
+          "std": 0.0
+        },
+        "pearson_r": {
+          "mean": 0.2723,
+          "std": 0.0278
+        },
+        "top_decile_true_uplift": {
+          "mean": 0.1049,
+          "std": 0.0011
+        },
+        "mean_pred_uplift": {
+          "mean": 0.0835,
+          "std": 0.0056
+        }
+      },
+      "advisor_call": {
+        "auqc_booked": {
+          "mean": -4.0658,
+          "std": 2.9498
+        },
+        "overall_gain_booked": {
+          "mean": -101.653,
+          "std": 0.0
+        },
+        "pearson_r": {
+          "mean": 0.2986,
+          "std": 0.0338
+        },
+        "top_decile_true_uplift": {
+          "mean": -0.0177,
+          "std": 0.0021
+        },
+        "mean_pred_uplift": {
+          "mean": -0.0478,
+          "std": 0.0036
+        }
+      }
+    },
+    "x_learner": {
+      "proof_flex_slot": {
+        "auqc_booked": {
+          "mean": -0.5957,
+          "std": 4.77
+        },
+        "overall_gain_booked": {
+          "mean": 315.6577,
+          "std": 0.0
+        },
+        "pearson_r": {
+          "mean": 0.2906,
+          "std": 0.0332
+        },
+        "top_decile_true_uplift": {
+          "mean": 0.0729,
+          "std": 0.0055
+        },
+        "mean_pred_uplift": {
+          "mean": 0.0546,
+          "std": 0.0024
+        }
+      },
+      "discount": {
+        "auqc_booked": {
+          "mean": 20.6701,
+          "std": 4.7779
+        },
+        "overall_gain_booked": {
+          "mean": 416.5158,
+          "std": 0.0
+        },
+        "pearson_r": {
+          "mean": 0.3473,
+          "std": 0.0111
+        },
+        "top_decile_true_uplift": {
+          "mean": 0.0874,
+          "std": 0.0055
+        },
+        "mean_pred_uplift": {
+          "mean": 0.0912,
+          "std": 0.001
+        }
+      },
+      "advisor_call": {
+        "auqc_booked": {
+          "mean": 7.6426,
+          "std": 4.5944
+        },
+        "overall_gain_booked": {
+          "mean": -101.653,
+          "std": 0.0
+        },
+        "pearson_r": {
+          "mean": 0.4856,
+          "std": 0.018
+        },
+        "top_decile_true_uplift": {
+          "mean": -0.0038,
+          "std": 0.0018
+        },
+        "mean_pred_uplift": {
+          "mean": -0.0518,
+          "std": 0.0013
+        }
+      }
+    }
+  },
+  "seed42_segment_agreement_pct": 80.35,
+  "seed42_segment_crosstab": {
+    "Persuadables": {
+      "Lost Causes": 431,
+      "Persuadables": 19558,
+      "Sleeping Dogs": 1765,
+      "Sure Things": 1768
+    },
+    "Sleeping Dogs": {
+      "Lost Causes": 0,
+      "Persuadables": 0,
+      "Sleeping Dogs": 1,
+      "Sure Things": 1
+    },
+    "Sure Things": {
+      "Lost Causes": 0,
+      "Persuadables": 201,
+      "Sleeping Dogs": 694,
+      "Sure Things": 318
+    }
+  },
+  "seed42_mean_uplift_diff_x_minus_t": {
+    "proof_flex_slot": -0.00141,
+    "discount": 0.00302,
+    "advisor_call": -0.00374
+  },
+  "seed42_uplift_targeted_replay": {
+    "t_learner": {
+      "eligible_windows": 24737,
+      "targeted_non_reminder": 18554,
+      "action_distribution": {
+        "none": 2892,
+        "reminder": 3291,
+        "proof_flex_slot": 12015,
+        "discount": 6410,
+        "advisor_call": 129
+      },
+      "model_expected_bookings": 12974.5,
+      "model_expected_attendance": 10379.6,
+      "model_inc_net_contribution": 99247.48,
+      "gt_inc_completed_services": 905.59,
+      "gt_gross_inc_revenue": 108670.31,
+      "gt_discount_cost": 34336.64,
+      "contact_cost": 25062.0,
+      "gt_inc_net_contribution": 49271.67,
+      "gt_net_per_eligible": 1.9918,
+      "gt_net_per_targeted": 2.6556
+    },
+    "x_learner": {
+      "eligible_windows": 24737,
+      "targeted_non_reminder": 21752,
+      "action_distribution": {
+        "none": 535,
+        "reminder": 2450,
+        "proof_flex_slot": 17177,
+        "discount": 4574,
+        "advisor_call": 1
+      },
+      "model_expected_bookings": 12728.1,
+      "model_expected_attendance": 10182.5,
+      "model_inc_net_contribution": 88720.43,
+      "gt_inc_completed_services": 1316.55,
+      "gt_gross_inc_revenue": 157985.68,
+      "gt_discount_cost": 20387.82,
+      "contact_cost": 34362.0,
+      "gt_inc_net_contribution": 103235.86,
+      "gt_net_per_eligible": 4.1733,
+      "gt_net_per_targeted": 4.746
+    }
+  }
+}

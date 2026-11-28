@@ -1,0 +1,98 @@
+[
+  {
+    "uplift_threshold_pp": 2,
+    "sure_thing_pbook_threshold_pct": 35,
+    "Persuadables": 87.2,
+    "Sure Things": 2.9,
+    "Lost Causes": 0.2,
+    "Sleeping Dogs": 9.6
+  },
+  {
+    "uplift_threshold_pp": 2,
+    "sure_thing_pbook_threshold_pct": 42,
+    "Persuadables": 87.2,
+    "Sure Things": 2.7,
+    "Lost Causes": 0.4,
+    "Sleeping Dogs": 9.6
+  },
+  {
+    "uplift_threshold_pp": 2,
+    "sure_thing_pbook_threshold_pct": 50,
+    "Persuadables": 87.2,
+    "Sure Things": 2.6,
+    "Lost Causes": 0.5,
+    "Sleeping Dogs": 9.6
+  },
+  {
+    "uplift_threshold_pp": 4,
+    "sure_thing_pbook_threshold_pct": 35,
+    "Persuadables": 80.1,
+    "Sure Things": 9.2,
+    "Lost Causes": 1.0,
+    "Sleeping Dogs": 9.6
+  },
+  {
+    "uplift_threshold_pp": 4,
+    "sure_thing_pbook_threshold_pct": 42,
+    "Persuadables": 80.1,
+    "Sure Things": 8.4,
+    "Lost Causes": 1.9,
+    "Sleeping Dogs": 9.6
+  },
+  {
+    "uplift_threshold_pp": 4,
+    "sure_thing_pbook_threshold_pct": 50,
+    "Persuadables": 80.1,
+    "Sure Things": 7.9,
+    "Lost Causes": 2.4,
+    "Sleeping Dogs": 9.6
+  },
+  {
+    "uplift_threshold_pp": 6,
+    "sure_thing_pbook_threshold_pct": 35,
+    "Persuadables": 71.7,
+    "Sure Things": 16.2,
+    "Lost Causes": 2.4,
+    "Sleeping Dogs": 9.6
+  },
+  {
+    "uplift_threshold_pp": 6,
+    "sure_thing_pbook_threshold_pct": 42,
+    "Persuadables": 71.7,
+    "Sure Things": 14.6,
+    "Lost Causes": 4.1,
+    "Sleeping Dogs": 9.6
+  },
+  {
+    "uplift_threshold_pp": 6,
+    "sure_thing_pbook_threshold_pct": 50,
+    "Persuadables": 71.7,
+    "Sure Things": 13.5,
+    "Lost Causes": 5.1,
+    "Sleeping Dogs": 9.6
+  },
+  {
+    "uplift_threshold_pp": 8,
+    "sure_thing_pbook_threshold_pct": 35,
+    "Persuadables": 63.5,
+    "Sure Things": 22.6,
+    "Lost Causes": 4.2,
+    "Sleeping Dogs": 9.6
+  },
+  {
+    "uplift_threshold_pp": 8,
+    "sure_thing_pbook_threshold_pct": 42,
+    "Persuadables": 63.5,
+    "Sure Things": 19.4,
+    "Lost Causes": 7.5,
+    "Sleeping Dogs": 9.6
+  },
+  {
+    "uplift_threshold_pp": 8,
+    "sure_thing_pbook_threshold_pct": 50,
+    "Persuadables": 63.5,
+    "Sure Things": 17.5,
+    "Lost Causes": 9.3,
+    "Sleeping Dogs": 9.6
+  }
+]

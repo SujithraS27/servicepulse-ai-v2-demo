@@ -1,0 +1,570 @@
+{
+  "elapsed_seconds": 236.68,
+  "sanity_check": {
+    "proof_flex_slot": 13.6,
+    "discount": 6.8
+  },
+  "test_windows": 24737,
+  "qini_5seed_summary": {
+    "proof_flex_slot": {
+      "auqc_booked": {
+        "mean": -3.0,
+        "std": 9.39
+      },
+      "overall_gain_booked": {
+        "mean": 315.66,
+        "std": 0.0
+      },
+      "auqc_retained": {
+        "mean": 4.76,
+        "std": 18.33
+      }
+    },
+    "discount": {
+      "auqc_booked": {
+        "mean": 22.56,
+        "std": 6.66
+      },
+      "overall_gain_booked": {
+        "mean": 416.52,
+        "std": 0.0
+      },
+      "auqc_retained": {
+        "mean": 5.9,
+        "std": 3.88
+      }
+    },
+    "advisor_call": {
+      "auqc_booked": {
+        "mean": -4.07,
+        "std": 2.95
+      },
+      "overall_gain_booked": {
+        "mean": -101.65,
+        "std": 0.0
+      },
+      "auqc_retained": {
+        "mean": -2.18,
+        "std": 4.52
+      }
+    }
+  },
+  "pred_vs_true_5seed_summary": {
+    "proof_flex_slot": {
+      "mean_pred_uplift": {
+        "mean": 0.0563,
+        "std": 0.0042
+      },
+      "mean_true_uplift": {
+        "mean": 0.0478,
+        "std": 0.0
+      },
+      "pearson_r": {
+        "mean": 0.2119,
+        "std": 0.0349
+      },
+      "rmse": {
+        "mean": 0.0754,
+        "std": 0.0021
+      },
+      "top_decile_true_uplift": {
+        "mean": 0.0708,
+        "std": 0.0027
+      },
+      "top_quintile_true_uplift": {
+        "mean": 0.066,
+        "std": 0.0025
+      },
+      "bottom_quintile_true_uplift": {
+        "mean": 0.0387,
+        "std": 0.0019
+      }
+    },
+    "discount": {
+      "mean_pred_uplift": {
+        "mean": 0.0835,
+        "std": 0.0056
+      },
+      "mean_true_uplift": {
+        "mean": 0.0796,
+        "std": 0.0
+      },
+      "pearson_r": {
+        "mean": 0.2723,
+        "std": 0.0278
+      },
+      "rmse": {
+        "mean": 0.0962,
+        "std": 0.0021
+      },
+      "top_decile_true_uplift": {
+        "mean": 0.1049,
+        "std": 0.0011
+      },
+      "top_quintile_true_uplift": {
+        "mean": 0.0994,
+        "std": 0.0017
+      },
+      "bottom_quintile_true_uplift": {
+        "mean": 0.0442,
+        "std": 0.0047
+      }
+    },
+    "advisor_call": {
+      "mean_pred_uplift": {
+        "mean": -0.0478,
+        "std": 0.0036
+      },
+      "mean_true_uplift": {
+        "mean": -0.0451,
+        "std": 0.0
+      },
+      "pearson_r": {
+        "mean": 0.2986,
+        "std": 0.0338
+      },
+      "rmse": {
+        "mean": 0.076,
+        "std": 0.0045
+      },
+      "top_decile_true_uplift": {
+        "mean": -0.0177,
+        "std": 0.0021
+      },
+      "top_quintile_true_uplift": {
+        "mean": -0.0216,
+        "std": 0.0022
+      },
+      "bottom_quintile_true_uplift": {
+        "mean": -0.0688,
+        "std": 0.0031
+      }
+    }
+  },
+  "policy_replay_5seed_summary": {
+    "blanket_reminder": {
+      "targeted_non_reminder": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "gt_inc_completed_services": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "gt_discount_cost": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "contact_cost": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "gt_inc_net_contribution": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "blanket_discount": {
+      "targeted_non_reminder": {
+        "mean": 23580.0,
+        "std": 0.0
+      },
+      "gt_inc_completed_services": {
+        "mean": 1236.93,
+        "std": 0.0
+      },
+      "gt_discount_cost": {
+        "mean": 229259.17,
+        "std": 0.0
+      },
+      "contact_cost": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "gt_inc_net_contribution": {
+        "mean": -80827.5,
+        "std": 0.0
+      }
+    },
+    "risk_targeted": {
+      "targeted_non_reminder": {
+        "mean": 15989.0,
+        "std": 0.0
+      },
+      "gt_inc_completed_services": {
+        "mean": 1157.0,
+        "std": 0.0
+      },
+      "gt_discount_cost": {
+        "mean": 115030.24,
+        "std": 0.0
+      },
+      "contact_cost": {
+        "mean": 3032.0,
+        "std": 0.0
+      },
+      "gt_inc_net_contribution": {
+        "mean": 20778.15,
+        "std": 0.0
+      }
+    },
+    "uplift_targeted": {
+      "targeted_non_reminder": {
+        "mean": 18541.2,
+        "std": 322.94
+      },
+      "gt_inc_completed_services": {
+        "mean": 888.41,
+        "std": 31.23
+      },
+      "gt_discount_cost": {
+        "mean": 31409.59,
+        "std": 3050.71
+      },
+      "contact_cost": {
+        "mean": 25868.0,
+        "std": 1048.47
+      },
+      "gt_inc_net_contribution": {
+        "mean": 49331.42,
+        "std": 2228.05
+      }
+    }
+  },
+  "seed42_policy_replay": {
+    "policies": {
+      "blanket_reminder": {
+        "eligible_windows": 24737,
+        "targeted_non_reminder": 0,
+        "action_distribution": {
+          "none": 0,
+          "reminder": 24737,
+          "proof_flex_slot": 0,
+          "discount": 0,
+          "advisor_call": 0
+        },
+        "model_expected_bookings": 11108.6,
+        "model_expected_attendance": 8886.9,
+        "model_inc_net_contribution": 0.0,
+        "gt_inc_completed_services": 0.0,
+        "gt_gross_inc_revenue": 0.0,
+        "gt_discount_cost": 0.0,
+        "contact_cost": 0.0,
+        "gt_inc_net_contribution": 0.0,
+        "gt_net_per_eligible": 0.0,
+        "gt_net_per_targeted": 0.0
+      },
+      "blanket_discount": {
+        "eligible_windows": 24737,
+        "targeted_non_reminder": 23580,
+        "action_distribution": {
+          "none": 533,
+          "reminder": 624,
+          "proof_flex_slot": 0,
+          "discount": 23580,
+          "advisor_call": 0
+        },
+        "model_expected_bookings": 13192.8,
+        "model_expected_attendance": 10554.2,
+        "model_inc_net_contribution": -54642.27,
+        "gt_inc_completed_services": 1236.93,
+        "gt_gross_inc_revenue": 148431.67,
+        "gt_discount_cost": 229259.17,
+        "contact_cost": 0.0,
+        "gt_inc_net_contribution": -80827.5,
+        "gt_net_per_eligible": -3.2675,
+        "gt_net_per_targeted": -3.4278
+      },
+      "risk_targeted": {
+        "eligible_windows": 24737,
+        "targeted_non_reminder": 15989,
+        "action_distribution": {
+          "none": 533,
+          "reminder": 8215,
+          "proof_flex_slot": 0,
+          "discount": 15610,
+          "advisor_call": 379
+        },
+        "model_expected_bookings": 13056.2,
+        "model_expected_attendance": 10444.9,
+        "model_inc_net_contribution": 45089.9,
+        "gt_inc_completed_services": 1157.0,
+        "gt_gross_inc_revenue": 138840.39,
+        "gt_discount_cost": 115030.24,
+        "contact_cost": 3032.0,
+        "gt_inc_net_contribution": 20778.15,
+        "gt_net_per_eligible": 0.84,
+        "gt_net_per_targeted": 1.2995
+      },
+      "uplift_targeted": {
+        "eligible_windows": 24737,
+        "targeted_non_reminder": 18554,
+        "action_distribution": {
+          "none": 2892,
+          "reminder": 3291,
+          "proof_flex_slot": 12015,
+          "discount": 6410,
+          "advisor_call": 129
+        },
+        "model_expected_bookings": 12974.5,
+        "model_expected_attendance": 10379.6,
+        "model_inc_net_contribution": 99247.48,
+        "gt_inc_completed_services": 905.59,
+        "gt_gross_inc_revenue": 108670.31,
+        "gt_discount_cost": 34336.64,
+        "contact_cost": 25062.0,
+        "gt_inc_net_contribution": 49271.67,
+        "gt_net_per_eligible": 1.9918,
+        "gt_net_per_targeted": 2.6556
+      }
+    },
+    "clustered_ci_95": {
+      "blanket_reminder": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "blanket_discount": {
+        "mean": -80949.56,
+        "ci_low": -84058.05,
+        "ci_high": -77567.88
+      },
+      "risk_targeted": {
+        "mean": 20715.01,
+        "ci_low": 19128.45,
+        "ci_high": 22679.15
+      },
+      "uplift_targeted": {
+        "mean": 49210.5,
+        "ci_low": 47110.45,
+        "ci_high": 51663.05
+      },
+      "uplift_minus_risk": {
+        "mean": 28495.49,
+        "ci_low": 25799.59,
+        "ci_high": 31133.36
+      }
+    }
+  },
+  "seed42_qini_curves": {
+    "proof_flex_slot": {
+      "fractions": [
+        0.0,
+        7.352941176470588e-05,
+        0.052647058823529415,
+        0.10529411764705883,
+        0.15794117647058822,
+        0.21051470588235294,
+        0.2631617647058824,
+        0.31580882352941175,
+        0.3684558823529412,
+        0.4210294117647059,
+        0.4736764705882353,
+        0.5263235294117647,
+        0.5789705882352941,
+        0.6315441176470589,
+        0.6841911764705882,
+        0.7368382352941176,
+        0.789485294117647,
+        0.8420588235294117,
+        0.8947058823529411,
+        0.9473529411764706,
+        1.0
+      ],
+      "qini_values": [
+        0.0,
+        0.0,
+        13.28755364806868,
+        23.09890109890111,
+        50.90728476821192,
+        68.99445676274945,
+        91.77146631439888,
+        98.98396501457728,
+        115.79694799127992,
+        130.4965874965875,
+        143.74933008526182,
+        153.114229335672,
+        173.45686391711502,
+        180.91630196936535,
+        190.5449485579354,
+        212.3314536340854,
+        237.709606345476,
+        253.38355598402427,
+        259.4857142857145,
+        289.19807293572376,
+        315.65773362596724
+      ],
+      "random_values": [
+        0.0,
+        0.02321012747249759,
+        16.618451270308277,
+        33.236902540616555,
+        49.855353810924825,
+        66.4505949537606,
+        83.06904622406888,
+        99.68749749437715,
+        116.30594876468544,
+        132.9011899075212,
+        149.5196411778295,
+        166.13809244813777,
+        182.75654371844604,
+        199.35178486128183,
+        215.9702361315901,
+        232.58868740189834,
+        249.2071386722066,
+        265.8023798150424,
+        282.4208310853507,
+        299.039282355659,
+        315.65773362596724
+      ],
+      "auqc": -8.090065489264433,
+      "overall_gain": 315.65773362596724
+    },
+    "discount": {
+      "fractions": [
+        0.0,
+        7.348618459729571e-05,
+        0.05268959435626102,
+        0.10530570252792475,
+        0.15792181069958847,
+        0.2105379188712522,
+        0.2631540270429159,
+        0.31577013521457964,
+        0.36845972957084067,
+        0.4210758377425044,
+        0.47369194591416813,
+        0.5263080540858318,
+        0.5789241622574955,
+        0.6315402704291593,
+        0.6842298647854204,
+        0.7368459729570841,
+        0.7894620811287478,
+        0.8420781893004116,
+        0.8946942974720753,
+        0.947310405643739,
+        1.0
+      ],
+      "qini_values": [
+        0.0,
+        0.0,
+        35.78260869565217,
+        75.0482603815937,
+        90.3180473372781,
+        111.49808008776745,
+        134.1417943107221,
+        162.90836071558965,
+        178.0150848522942,
+        192.8706467661691,
+        217.807881773399,
+        243.49966821499663,
+        275.47857573928786,
+        295.83222713864313,
+        318.7009820521505,
+        339.174418604651,
+        353.20551967116853,
+        383.3776829939461,
+        396.41610564474354,
+        409.79193646915087,
+        416.51576758692363
+      ],
+      "random_values": [
+        0.0,
+        0.030608154584576986,
+        21.946046837141697,
+        43.86148551969882,
+        65.77692420225594,
+        87.69236288481306,
+        109.60780156737017,
+        131.5232402499273,
+        153.469287087069,
+        175.38472576962613,
+        197.30016445218325,
+        219.21560313474035,
+        241.13104181729747,
+        263.0464804998546,
+        284.9925273369963,
+        306.90796601955344,
+        328.82340470211057,
+        350.7388433846677,
+        372.6542820672248,
+        394.56972074978194,
+        416.51576758692363
+      ],
+      "auqc": 24.482631351537886,
+      "overall_gain": 416.51576758692363
+    },
+    "advisor_call": {
+      "fractions": [
+        0.0,
+        8.98391878537418e-05,
+        0.0526457640822927,
+        0.1052915281645854,
+        0.15793729224687808,
+        0.2105830563291708,
+        0.26313898122360974,
+        0.31578474530590245,
+        0.3684305093881951,
+        0.4210762734704878,
+        0.47372203755278053,
+        0.5262779624472195,
+        0.5789237265295122,
+        0.6315694906118049,
+        0.6842152546940976,
+        0.7368610187763902,
+        0.7894169436708293,
+        0.8420627077531219,
+        0.8947084718354146,
+        0.9473542359177073,
+        1.0
+      ],
+      "qini_values": [
+        0.0,
+        0.0,
+        -2.9115044247787623,
+        -10.40625,
+        -18.037174721189587,
+        -31.111050027487636,
+        -27.720562390158193,
+        -43.04763649688533,
+        -38.718495297805646,
+        -48.10795299262094,
+        -50.192820761581345,
+        -55.00852086519552,
+        -56.28531690840447,
+        -65.61272727272728,
+        -75.08882907133238,
+        -81.73528952707977,
+        -92.64646758922072,
+        -85.82116938244553,
+        -93.80801443113012,
+        -102.02886020457868,
+        -101.65299757421747
+      ],
+      "random_values": [
+        -0.0,
+        -0.009132422744966083,
+        -5.3515997285501244,
+        -10.703199457100249,
+        -16.054799185650374,
+        -21.406398914200498,
+        -26.748866220005656,
+        -32.10046594855578,
+        -37.4520656771059,
+        -42.80366540565603,
+        -48.155265134206154,
+        -53.49773244001131,
+        -58.84933216856144,
+        -64.20093189711156,
+        -69.55253162566169,
+        -74.9041313542118,
+        -80.24659866001697,
+        -85.59819838856708,
+        -90.94979811711721,
+        -96.30139784566734,
+        -101.65299757421747
+      ],
+      "auqc": -3.3367219124799314,
+      "overall_gain": -101.65299757421747
+    }
+  }
+}

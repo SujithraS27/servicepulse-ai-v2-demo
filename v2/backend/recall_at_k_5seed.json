@@ -1,0 +1,52 @@
+{
+  "logistic_regression": {
+    "recall_at_10": {
+      "mean": 0.1281,
+      "std": 0.0
+    },
+    "recall_at_20": {
+      "mean": 0.2552,
+      "std": 0.0
+    }
+  },
+  "random_forest": {
+    "recall_at_10": {
+      "mean": 0.1324,
+      "std": 0.0006
+    },
+    "recall_at_20": {
+      "mean": 0.2612,
+      "std": 0.0007
+    }
+  },
+  "xgboost": {
+    "recall_at_10": {
+      "mean": 0.132,
+      "std": 0.0004
+    },
+    "recall_at_20": {
+      "mean": 0.2615,
+      "std": 0.0011
+    }
+  },
+  "lightgbm": {
+    "recall_at_10": {
+      "mean": 0.1311,
+      "std": 0.0007
+    },
+    "recall_at_20": {
+      "mean": 0.2582,
+      "std": 0.0034
+    }
+  },
+  "catboost": {
+    "recall_at_10": {
+      "mean": 0.1319,
+      "std": 0.0004
+    },
+    "recall_at_20": {
+      "mean": 0.2606,
+      "std": 0.0016
+    }
+  }
+}

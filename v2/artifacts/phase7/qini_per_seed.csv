@@ -1,0 +1,16 @@
+seed,arm,auqc_booked,overall_gain_booked,auqc_retained,overall_gain_retained
+42,proof_flex_slot,-8.09,315.66,20.21,286.88
+42,discount,24.48,416.52,8.29,202.46
+42,advisor_call,-3.34,-101.65,2.27,-86.32
+123,proof_flex_slot,8.6,315.66,-7.74,286.88
+123,discount,20.08,416.52,5.21,202.46
+123,advisor_call,-7.25,-101.65,-3.84,-86.32
+456,proof_flex_slot,-11.97,315.66,8.67,286.88
+456,discount,31.97,416.52,4.59,202.46
+456,advisor_call,-0.52,-101.65,-8.91,-86.32
+789,proof_flex_slot,5.59,315.66,-20.0,286.88
+789,discount,22.58,416.52,10.82,202.46
+789,advisor_call,-2.28,-101.65,1.53,-86.32
+2026,proof_flex_slot,-9.14,315.66,22.68,286.88
+2026,discount,13.67,416.52,0.59,202.46
+2026,advisor_call,-6.95,-101.65,-1.95,-86.32

@@ -1,0 +1,148 @@
+{
+  "raw_db": "C:\\Users\\sujit\\.gemini\\antigravity\\scratch\\servicepulse-ai\\v2\\db\\raw\\servicepulse_v2_raw.db",
+  "clean_db": "C:\\Users\\sujit\\.gemini\\antigravity\\scratch\\servicepulse-ai\\v2\\db\\processed\\servicepulse_v2_clean.db",
+  "elapsed_seconds": 4.83,
+  "total_quarantined": 4296,
+  "entities": {
+    "appointments": {
+      "raw_count": 63359,
+      "clean_count": 62886,
+      "excluded_quarantined": 473,
+      "before": {
+        "orphan_fk_count": 473,
+        "orphan_fk_pct": 0.7465
+      },
+      "after": {
+        "orphan_fk_count": 0,
+        "orphan_fk_pct": 0.0
+      }
+    },
+    "repair_orders": {
+      "raw_count": 57203,
+      "clean_count": 55297,
+      "excluded_quarantined": 1906,
+      "before": {
+        "duplicate_count": 1392,
+        "duplicate_pct": 2.4334,
+        "non_iso_date_count": 3351,
+        "non_iso_date_pct": 5.8581,
+        "unparseable_ts_count": 123,
+        "unparseable_ts_pct": 0.215,
+        "reversed_ts_count": 519,
+        "reversed_ts_pct": 0.9073,
+        "odometer_missing_count": 4829,
+        "odometer_missing_pct": 8.4419,
+        "odometer_erroneous_count": 797,
+        "odometer_erroneous_pct": 1.3933,
+        "late_arrival_count": 2106,
+        "late_arrival_pct": 3.6816
+      },
+      "after": {
+        "duplicate_count": 0,
+        "duplicate_pct": 0.0,
+        "non_iso_date_count": 0,
+        "non_iso_date_pct": 0.0,
+        "unparseable_ts_count": 0,
+        "unparseable_ts_pct": 0.0,
+        "reversed_ts_count": 0,
+        "reversed_ts_pct": 0.0,
+        "reversed_ts_clamped": 519,
+        "odometer_imputed_causal": 3196,
+        "odometer_unresolved_null_count": 2395,
+        "odometer_unresolved_null_pct": 4.3312,
+        "odometer_erroneous_flagged": 792,
+        "late_arrival_flagged": 2093
+      }
+    },
+    "service_lines": {
+      "raw_count": 105441,
+      "clean_count": 104443,
+      "excluded_quarantined": 998,
+      "before": {
+        "inconsistent_category_count": 7461,
+        "inconsistent_category_pct": 7.076
+      },
+      "after": {
+        "normalized_count": 7394,
+        "normalized_pct": 7.0795,
+        "unresolved_count": 0,
+        "unresolved_pct": 0.0
+      }
+    },
+    "payments_invoices": {
+      "raw_count": 54037,
+      "clean_count": 53539,
+      "excluded_quarantined": 498,
+      "before": {
+        "erroneous_negative_count": 816,
+        "erroneous_negative_pct": 1.5101,
+        "legitimate_high_ticket_count": 1079,
+        "legitimate_high_ticket_pct": 1.9968
+      },
+      "after": {
+        "erroneous_nullified_and_flagged": 808,
+        "legitimate_high_ticket_preserved": 1069,
+        "unresolved_null_count": 808
+      }
+    },
+    "reminders": {
+      "raw_count": 114876,
+      "clean_count": 114876,
+      "excluded_quarantined": 0,
+      "before": {
+        "non_iso_date_count": 7001,
+        "non_iso_date_pct": 6.0944
+      },
+      "after": {
+        "non_iso_date_count": 0,
+        "non_iso_date_pct": 0.0
+      }
+    },
+    "reminder_responses": {
+      "raw_count": 70409,
+      "clean_count": 70409,
+      "excluded_quarantined": 0,
+      "before": {
+        "late_arrival_count": 2876
+      },
+      "after": {
+        "late_arrival_flagged": 2876
+      }
+    },
+    "contact_preference_events": {
+      "raw_count": 28805,
+      "clean_count": 28805,
+      "excluded_quarantined": 0,
+      "before": {
+        "conflicting_records_count": 1678,
+        "conflicting_pct": 5.8254
+      },
+      "after": {
+        "conflicting_records_flagged": 1678,
+        "append_only_preserved": true
+      }
+    },
+    "feedback_complaints": {
+      "raw_count": 18211,
+      "clean_count": 17870,
+      "excluded_quarantined": 341,
+      "before": {
+        "orphan_fk_count": 341,
+        "orphan_fk_pct": 1.8725,
+        "csat_missing_count": 3065,
+        "csat_missing_pct": 16.8305
+      },
+      "after": {
+        "orphan_fk_count": 0,
+        "orphan_fk_pct": 0.0,
+        "csat_missing_preserved_and_flagged": 3009,
+        "csat_missing_pct": 16.8383
+      }
+    },
+    "cancellations_no_shows": {
+      "raw_count": 10760,
+      "clean_count": 10680,
+      "excluded_quarantined": 80
+    }
+  }
+}

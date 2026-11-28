@@ -1,0 +1,415 @@
+[
+  {
+    "name": "days_since_last_service",
+    "family": "customer_behaviour",
+    "dtype": "float64",
+    "sources": "repair_orders",
+    "definition": "Days from most recent completed RO event_ts (< obs & recorded_ts < obs) to observation_date."
+  },
+  {
+    "name": "service_frequency_12m",
+    "family": "customer_behaviour",
+    "dtype": "int64",
+    "sources": "repair_orders",
+    "definition": "Count of completed ROs in [observation_date - 365d, observation_date) with recorded_ts < obs."
+  },
+  {
+    "name": "mean_service_interval",
+    "family": "customer_behaviour",
+    "dtype": "float64",
+    "sources": "repair_orders",
+    "definition": "Mean days between consecutive completed ROs < observation_date."
+  },
+  {
+    "name": "std_service_interval",
+    "family": "customer_behaviour",
+    "dtype": "float64",
+    "sources": "repair_orders",
+    "definition": "Std dev of days between consecutive completed ROs < observation_date."
+  },
+  {
+    "name": "tenure_days_at_obs",
+    "family": "customer_behaviour",
+    "dtype": "float64",
+    "sources": "customers",
+    "definition": "Days from tenure_start_date to observation_date (if recorded_ts < obs)."
+  },
+  {
+    "name": "repeat_visit_rate",
+    "family": "customer_behaviour",
+    "dtype": "float64",
+    "sources": "repair_orders",
+    "definition": "Fraction of completed ROs occurring within 210 days of a prior completed RO < obs."
+  },
+  {
+    "name": "historical_no_show_rate",
+    "family": "customer_behaviour",
+    "dtype": "float64",
+    "sources": "appointments",
+    "definition": "Fraction of prior appointments (< obs) with status == 'no_show'."
+  },
+  {
+    "name": "cancellation_rate",
+    "family": "customer_behaviour",
+    "dtype": "float64",
+    "sources": "appointments",
+    "definition": "Fraction of prior appointments (< obs) with status == 'cancelled'."
+  },
+  {
+    "name": "missed_then_returned_count",
+    "family": "customer_behaviour",
+    "dtype": "int64",
+    "sources": "cancellations_no_shows, repair_orders",
+    "definition": "Count of prior cancellations/no-shows followed by a completed RO before observation_date."
+  },
+  {
+    "name": "avg_invoice_value",
+    "family": "financial_behaviour",
+    "dtype": "float64",
+    "sources": "payments_invoices",
+    "definition": "Mean total_paid across valid non-erroneous invoices < observation_date."
+  },
+  {
+    "name": "total_historical_spend",
+    "family": "financial_behaviour",
+    "dtype": "float64",
+    "sources": "payments_invoices",
+    "definition": "Total total_paid across valid non-erroneous invoices < observation_date."
+  },
+  {
+    "name": "discount_dependency_rate",
+    "family": "financial_behaviour",
+    "dtype": "float64",
+    "sources": "payments_invoices",
+    "definition": "Fraction of valid invoices < observation_date with discount_amount > 0."
+  },
+  {
+    "name": "price_sensitivity_proxy",
+    "family": "financial_behaviour",
+    "dtype": "float64",
+    "sources": "service_lines, repair_orders",
+    "definition": "Fraction of prior service lines (< obs) that were declined."
+  },
+  {
+    "name": "declined_job_value_total",
+    "family": "financial_behaviour",
+    "dtype": "float64",
+    "sources": "service_lines, repair_orders",
+    "definition": "Sum of quoted_price for declined service lines < observation_date."
+  },
+  {
+    "name": "invoice_cv",
+    "family": "financial_behaviour",
+    "dtype": "float64",
+    "sources": "payments_invoices",
+    "definition": "Coefficient of variation (std/mean) of valid invoice total_paid < observation_date."
+  },
+  {
+    "name": "spend_share_oil_filters",
+    "family": "financial_behaviour",
+    "dtype": "float64",
+    "sources": "service_lines, repair_orders",
+    "definition": "Share of completed service-line spend in oil_filters < observation_date."
+  },
+  {
+    "name": "spend_share_brakes",
+    "family": "financial_behaviour",
+    "dtype": "float64",
+    "sources": "service_lines, repair_orders",
+    "definition": "Share of completed service-line spend in brakes < observation_date."
+  },
+  {
+    "name": "spend_share_tyres",
+    "family": "financial_behaviour",
+    "dtype": "float64",
+    "sources": "service_lines, repair_orders",
+    "definition": "Share of completed service-line spend in tyres < observation_date."
+  },
+  {
+    "name": "spend_share_battery",
+    "family": "financial_behaviour",
+    "dtype": "float64",
+    "sources": "service_lines, repair_orders",
+    "definition": "Share of completed service-line spend in battery < observation_date."
+  },
+  {
+    "name": "spend_share_ac_service",
+    "family": "financial_behaviour",
+    "dtype": "float64",
+    "sources": "service_lines, repair_orders",
+    "definition": "Share of completed service-line spend in ac_service < observation_date."
+  },
+  {
+    "name": "spend_share_belts_hoses",
+    "family": "financial_behaviour",
+    "dtype": "float64",
+    "sources": "service_lines, repair_orders",
+    "definition": "Share of completed service-line spend in belts_hoses < observation_date."
+  },
+  {
+    "name": "completed_line_price_surprise_rate",
+    "family": "financial_behaviour",
+    "dtype": "float64",
+    "sources": "service_lines, repair_orders",
+    "definition": "Fraction of completed service lines (< obs) where final_price > 1.15 * quoted_price."
+  },
+  {
+    "name": "vehicle_age",
+    "family": "vehicle_behaviour",
+    "dtype": "float64",
+    "sources": "vehicles",
+    "definition": "Vehicle age in years at observation_date (if created_ts < obs)."
+  },
+  {
+    "name": "odometer_imputed",
+    "family": "vehicle_behaviour",
+    "dtype": "float64",
+    "sources": "repair_orders",
+    "definition": "Most recent valid/causally-imputed odometer from ROs < observation_date."
+  },
+  {
+    "name": "km_per_day_rate",
+    "family": "vehicle_behaviour",
+    "dtype": "float64",
+    "sources": "repair_orders",
+    "definition": "Estimated km/day from earliest to latest valid odometer RO < observation_date."
+  },
+  {
+    "name": "warranty_active_flag",
+    "family": "vehicle_behaviour",
+    "dtype": "int64",
+    "sources": "vehicles",
+    "definition": "1 if observation_date <= warranty_end_date else 0."
+  },
+  {
+    "name": "days_to_warranty_expiry",
+    "family": "vehicle_behaviour",
+    "dtype": "float64",
+    "sources": "vehicles",
+    "definition": "Signed days from observation_date to warranty_end_date."
+  },
+  {
+    "name": "due_categories_count",
+    "family": "vehicle_behaviour",
+    "dtype": "int64",
+    "sources": "service_lines, repair_orders",
+    "definition": "Count of the 6 categories never serviced or >180d since last completed RO < obs."
+  },
+  {
+    "name": "cat_gap_oil_filters",
+    "family": "vehicle_behaviour",
+    "dtype": "int64",
+    "sources": "service_lines, repair_orders",
+    "definition": "1 if oil_filters has no completed line in [obs - 180d, obs) else 0."
+  },
+  {
+    "name": "cat_gap_brakes",
+    "family": "vehicle_behaviour",
+    "dtype": "int64",
+    "sources": "service_lines, repair_orders",
+    "definition": "1 if brakes has no completed line in [obs - 180d, obs) else 0."
+  },
+  {
+    "name": "cat_gap_tyres",
+    "family": "vehicle_behaviour",
+    "dtype": "int64",
+    "sources": "service_lines, repair_orders",
+    "definition": "1 if tyres has no completed line in [obs - 180d, obs) else 0."
+  },
+  {
+    "name": "cat_gap_battery",
+    "family": "vehicle_behaviour",
+    "dtype": "int64",
+    "sources": "service_lines, repair_orders",
+    "definition": "1 if battery has no completed line in [obs - 180d, obs) else 0."
+  },
+  {
+    "name": "cat_gap_ac_service",
+    "family": "vehicle_behaviour",
+    "dtype": "int64",
+    "sources": "service_lines, repair_orders",
+    "definition": "1 if ac_service has no completed line in [obs - 180d, obs) else 0."
+  },
+  {
+    "name": "cat_gap_belts_hoses",
+    "family": "vehicle_behaviour",
+    "dtype": "int64",
+    "sources": "service_lines, repair_orders",
+    "definition": "1 if belts_hoses has no completed line in [obs - 180d, obs) else 0."
+  },
+  {
+    "name": "reminders_sent_count",
+    "family": "engagement",
+    "dtype": "int64",
+    "sources": "reminders",
+    "definition": "Count of reminders sent with event_ts < obs AND recorded_ts < obs."
+  },
+  {
+    "name": "reminder_open_rate",
+    "family": "engagement",
+    "dtype": "float64",
+    "sources": "reminders, reminder_responses",
+    "definition": "Fraction of sent reminders (< obs) with opened/clicked/replied response < obs."
+  },
+  {
+    "name": "reminder_booking_conversion",
+    "family": "engagement",
+    "dtype": "float64",
+    "sources": "reminders, appointments",
+    "definition": "Fraction of sent reminders (< obs) followed by a booking within 14d and < obs."
+  },
+  {
+    "name": "mean_response_delay_days",
+    "family": "engagement",
+    "dtype": "float64",
+    "sources": "reminders, reminder_responses",
+    "definition": "Mean days from reminder event_ts to response event_ts for responses < obs."
+  },
+  {
+    "name": "preferred_channel_encoded",
+    "family": "engagement",
+    "dtype": "int64",
+    "sources": "contact_preference_events",
+    "definition": "Latest preferred_channel < obs encoded {none:0, sms:1, email:2, call:3}."
+  },
+  {
+    "name": "reschedule_rate",
+    "family": "engagement",
+    "dtype": "float64",
+    "sources": "appointments",
+    "definition": "Fraction of prior appointments (< obs) with rescheduled_count > 0."
+  },
+  {
+    "name": "sms_consent",
+    "family": "engagement",
+    "dtype": "float64",
+    "sources": "contact_preference_events",
+    "definition": "Latest sms_consent (0/1) as of observation_date (event_ts < obs & recorded_ts < obs)."
+  },
+  {
+    "name": "email_consent",
+    "family": "engagement",
+    "dtype": "float64",
+    "sources": "contact_preference_events",
+    "definition": "Latest email_consent (0/1) as of observation_date."
+  },
+  {
+    "name": "call_consent",
+    "family": "engagement",
+    "dtype": "float64",
+    "sources": "contact_preference_events",
+    "definition": "Latest call_consent (0/1) as of observation_date."
+  },
+  {
+    "name": "mean_csat_score",
+    "family": "service_experience",
+    "dtype": "float64",
+    "sources": "feedback_complaints",
+    "definition": "Mean non-null csat_score from feedback < observation_date."
+  },
+  {
+    "name": "has_feedback_rate",
+    "family": "service_experience",
+    "dtype": "float64",
+    "sources": "feedback_complaints, repair_orders",
+    "definition": "Fraction of completed ROs (< obs) with submitted feedback < observation_date."
+  },
+  {
+    "name": "complaint_rate",
+    "family": "service_experience",
+    "dtype": "float64",
+    "sources": "feedback_complaints",
+    "definition": "Fraction of feedback records (< obs) with complaint_flag == 1."
+  },
+  {
+    "name": "advisor_continuity_rate",
+    "family": "service_experience",
+    "dtype": "float64",
+    "sources": "repair_orders",
+    "definition": "Fraction of consecutive completed ROs (< obs) with the same advisor_id."
+  },
+  {
+    "name": "ro_delay_rate",
+    "family": "service_experience",
+    "dtype": "float64",
+    "sources": "repair_orders",
+    "definition": "Fraction of completed ROs (< obs) where actual_hours > 1.25 * promised_hours."
+  },
+  {
+    "name": "repeat_repair_rate",
+    "family": "service_experience",
+    "dtype": "float64",
+    "sources": "repair_orders",
+    "definition": "Fraction of completed ROs (< obs) with is_repeat_repair == 1."
+  },
+  {
+    "name": "dealership_id",
+    "family": "dealership_temporal_context",
+    "dtype": "int64",
+    "sources": "target_windows",
+    "definition": "Home/target dealership categorical ID (1-5)."
+  },
+  {
+    "name": "dealership_utilization_14d",
+    "family": "dealership_temporal_context",
+    "dtype": "float64",
+    "sources": "repair_orders, dealerships",
+    "definition": "ROs at dealership in [obs - 14d, obs) with recorded_ts < obs divided by (14 * daily_bay_capacity)."
+  },
+  {
+    "name": "dealership_avg_delay_14d",
+    "family": "dealership_temporal_context",
+    "dtype": "float64",
+    "sources": "repair_orders",
+    "definition": "Mean max(0, actual_hours - promised_hours) at dealership in [obs - 14d, obs) with recorded_ts < obs."
+  },
+  {
+    "name": "advisor_workload_14d",
+    "family": "dealership_temporal_context",
+    "dtype": "float64",
+    "sources": "repair_orders",
+    "definition": "ROs in [obs - 14d, obs) (< obs) for customer's most recent prior advisor divided by 14."
+  },
+  {
+    "name": "due_month_sin",
+    "family": "dealership_temporal_context",
+    "dtype": "float64",
+    "sources": "target_windows",
+    "definition": "sin(2 * pi * (due_date.month - 1) / 12)."
+  },
+  {
+    "name": "due_month_cos",
+    "family": "dealership_temporal_context",
+    "dtype": "float64",
+    "sources": "target_windows",
+    "definition": "cos(2 * pi * (due_date.month - 1) / 12)."
+  },
+  {
+    "name": "is_odometer_missing",
+    "family": "dealership_temporal_context",
+    "dtype": "int64",
+    "sources": "repair_orders",
+    "definition": "1 if any prior completed RO (< obs) had missing odometer else 0."
+  },
+  {
+    "name": "has_conflicting_record",
+    "family": "dealership_temporal_context",
+    "dtype": "int64",
+    "sources": "contact_preference_events",
+    "definition": "1 if any prior preference event (< obs) had conflicting consent else 0."
+  },
+  {
+    "name": "has_invalid_ts",
+    "family": "dealership_temporal_context",
+    "dtype": "int64",
+    "sources": "repair_orders",
+    "definition": "1 if any prior RO (< obs) had clamped reversed timestamp else 0."
+  },
+  {
+    "name": "is_odo_erroneous",
+    "family": "dealership_temporal_context",
+    "dtype": "int64",
+    "sources": "repair_orders",
+    "definition": "1 if any prior RO (< obs) had erroneous odometer else 0."
+  }
+]

@@ -1,0 +1,181 @@
+{
+  "selection_split": "validation",
+  "validation_n": 7204,
+  "cost_assumptions": {
+    "c_fp_wasted_contact": 15.0,
+    "c_fn_missed_recoverable": 24.0,
+    "formula": "Cost = FP * 15.0 + FN * 24.0; Net Value Proxy = TP * 24.0 - FP * 15.0"
+  },
+  "selected_threshold": 0.42,
+  "val_f1_threshold": 0.42,
+  "validation_sweep": [
+    {
+      "threshold": 0.25,
+      "tp": 4807,
+      "fp": 2397,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.6673,
+      "recall": 1.0,
+      "f1": 0.8004,
+      "business_cost": 35955.0,
+      "net_value_proxy": 79413.0
+    },
+    {
+      "threshold": 0.3,
+      "tp": 4805,
+      "fp": 2396,
+      "tn": 1,
+      "fn": 2,
+      "precision": 0.6673,
+      "recall": 0.9996,
+      "f1": 0.8003,
+      "business_cost": 35988.0,
+      "net_value_proxy": 79380.0
+    },
+    {
+      "threshold": 0.35,
+      "tp": 4793,
+      "fp": 2376,
+      "tn": 21,
+      "fn": 14,
+      "precision": 0.6686,
+      "recall": 0.9971,
+      "f1": 0.8004,
+      "business_cost": 35976.0,
+      "net_value_proxy": 79392.0
+    },
+    {
+      "threshold": 0.38,
+      "tp": 4747,
+      "fp": 2328,
+      "tn": 69,
+      "fn": 60,
+      "precision": 0.671,
+      "recall": 0.9875,
+      "f1": 0.799,
+      "business_cost": 36360.0,
+      "net_value_proxy": 79008.0
+    },
+    {
+      "threshold": 0.4,
+      "tp": 4710,
+      "fp": 2251,
+      "tn": 146,
+      "fn": 97,
+      "precision": 0.6766,
+      "recall": 0.9798,
+      "f1": 0.8005,
+      "business_cost": 36093.0,
+      "net_value_proxy": 79275.0
+    },
+    {
+      "threshold": 0.42,
+      "tp": 4638,
+      "fp": 2114,
+      "tn": 283,
+      "fn": 169,
+      "precision": 0.6869,
+      "recall": 0.9648,
+      "f1": 0.8025,
+      "business_cost": 35766.0,
+      "net_value_proxy": 79602.0
+    },
+    {
+      "threshold": 0.45,
+      "tp": 4422,
+      "fp": 1835,
+      "tn": 562,
+      "fn": 385,
+      "precision": 0.7067,
+      "recall": 0.9199,
+      "f1": 0.7993,
+      "business_cost": 36765.0,
+      "net_value_proxy": 78603.0
+    },
+    {
+      "threshold": 0.5,
+      "tp": 4039,
+      "fp": 1381,
+      "tn": 1016,
+      "fn": 768,
+      "precision": 0.7452,
+      "recall": 0.8402,
+      "f1": 0.7899,
+      "business_cost": 39147.0,
+      "net_value_proxy": 76221.0
+    },
+    {
+      "threshold": 0.55,
+      "tp": 3856,
+      "fp": 1164,
+      "tn": 1233,
+      "fn": 951,
+      "precision": 0.7681,
+      "recall": 0.8022,
+      "f1": 0.7848,
+      "business_cost": 40284.0,
+      "net_value_proxy": 75084.0
+    },
+    {
+      "threshold": 0.6,
+      "tp": 3628,
+      "fp": 1029,
+      "tn": 1368,
+      "fn": 1179,
+      "precision": 0.779,
+      "recall": 0.7547,
+      "f1": 0.7667,
+      "business_cost": 43731.0,
+      "net_value_proxy": 71637.0
+    },
+    {
+      "threshold": 0.65,
+      "tp": 3493,
+      "fp": 942,
+      "tn": 1455,
+      "fn": 1314,
+      "precision": 0.7876,
+      "recall": 0.7266,
+      "f1": 0.7559,
+      "business_cost": 45666.0,
+      "net_value_proxy": 69702.0
+    },
+    {
+      "threshold": 0.7,
+      "tp": 3303,
+      "fp": 833,
+      "tn": 1564,
+      "fn": 1504,
+      "precision": 0.7986,
+      "recall": 0.6871,
+      "f1": 0.7387,
+      "business_cost": 48591.0,
+      "net_value_proxy": 66777.0
+    },
+    {
+      "threshold": 0.75,
+      "tp": 2751,
+      "fp": 598,
+      "tn": 1799,
+      "fn": 2056,
+      "precision": 0.8214,
+      "recall": 0.5723,
+      "f1": 0.6746,
+      "business_cost": 58314.0,
+      "net_value_proxy": 57054.0
+    }
+  ],
+  "test_eval_at_selected_threshold": {
+    "threshold": 0.42,
+    "n": 8657,
+    "tp": 5690,
+    "fp": 2154,
+    "tn": 461,
+    "fn": 352,
+    "precision": 0.7254,
+    "recall": 0.9417,
+    "f1": 0.8195,
+    "business_cost": 40758.0
+  }
+}

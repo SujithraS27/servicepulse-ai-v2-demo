@@ -1,0 +1,11 @@
+{
+  "policy": "risk_targeted_v1_tiered",
+  "eligible_windows": 24737,
+  "targeted_non_reminder": 20400,
+  "incremental_completions": 1430.39,
+  "gross_incremental_revenue": 171647.34,
+  "discount_cost": 115250.94,
+  "contact_cost": 11792.0,
+  "net_contribution": 44604.4,
+  "roi": 0.351
+}

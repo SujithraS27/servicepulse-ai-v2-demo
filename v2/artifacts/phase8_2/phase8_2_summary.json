@@ -1,0 +1,1262 @@
+{
+  "elapsed_seconds": 273.7,
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    2026
+  ],
+  "common_feature_columns": [
+    "days_since_last_service",
+    "mean_service_interval",
+    "historical_late_fraction",
+    "mean_days_late",
+    "num_past_services",
+    "cancellation_rate",
+    "decline_rate",
+    "reminder_response_rate",
+    "reminder_response_lag_mean",
+    "price_sensitivity",
+    "price_surprise_rate",
+    "delay_rate",
+    "wallet_gap_score",
+    "gap_oil_filters",
+    "gap_brakes",
+    "gap_tyres",
+    "gap_battery",
+    "gap_ac_service",
+    "gap_belts_hoses",
+    "vehicle_age",
+    "odometer",
+    "avg_ro_value"
+  ],
+  "shared_models_evaluated": [
+    "logistic_regression",
+    "xgboost",
+    "catboost"
+  ],
+  "unavailable_v1_models": {
+    "random_forest": "No V1 implementation exists (V1 only implements LogReg, XGBoost, CatBoost).",
+    "lightgbm": "No V1 implementation exists (V1 only implements LogReg, XGBoost, CatBoost)."
+  },
+  "v2_only_common_22_5seed_means": {
+    "reconstructed_lateness": {
+      "random_forest": {
+        "pr_auc": 0.844,
+        "roc_auc": 0.7152,
+        "brier": 0.1856,
+        "log_loss": 0.5516,
+        "ece_10bin": 0.0205,
+        "f1": 0.8226
+      },
+      "lightgbm": {
+        "pr_auc": 0.8382,
+        "roc_auc": 0.708,
+        "brier": 0.1872,
+        "log_loss": 0.5553,
+        "ece_10bin": 0.015,
+        "f1": 0.8214
+      }
+    },
+    "proxy_lateness": {
+      "random_forest": {
+        "pr_auc": 0.8419,
+        "roc_auc": 0.7121,
+        "brier": 0.1862,
+        "log_loss": 0.553,
+        "ece_10bin": 0.0171,
+        "f1": 0.8223
+      },
+      "lightgbm": {
+        "pr_auc": 0.8349,
+        "roc_auc": 0.7073,
+        "brier": 0.187,
+        "log_loss": 0.5545,
+        "ece_10bin": 0.0156,
+        "f1": 0.822
+      }
+    }
+  },
+  "feature_mapping_audit": {
+    "historical_late_fraction": {
+      "original_v1_formula": "Mean of (days_late > 7.0) over consecutive completed RO gaps < prediction_date, where days_late = max(0.0, gap_days - mean_service_interval); 0.0 when < 2 completed ROs.",
+      "original_v1_sources": "repair_orders (ro_open_date, ro_close_date, status='completed'), vehicles, target_windows (prediction_date)",
+      "original_v1_time_restrictions": "ro_open_date < prediction_date AND ro_close_date < prediction_date",
+      "phase8_v2_proxy_formula": "v2_df['ro_delay_rate'] = fraction of prior completed ROs with actual_hours > 1.25 * promised_hours",
+      "semantic_difference": "Materially different: original V1 measures customer service-interval lateness across visits; the Phase 8 proxy measured dealership service-bay turnaround delay.",
+      "exact_v2_reconstructable": true,
+      "pit_safe_without_future_info": true,
+      "missing_history_behavior": "0.0 when customer has < 2 completed ROs with event_ts < observation_date AND recorded_ts < observation_date."
+    },
+    "mean_days_late": {
+      "original_v1_formula": "Mean of max(0.0, gap_days - mean_service_interval) over consecutive completed RO gaps < prediction_date; 0.0 when < 2 completed ROs.",
+      "original_v1_sources": "repair_orders (ro_open_date, ro_close_date, status='completed'), vehicles, target_windows (prediction_date)",
+      "original_v1_time_restrictions": "ro_open_date < prediction_date AND ro_close_date < prediction_date",
+      "phase8_v2_proxy_formula": "v2_df['dealership_avg_delay_14d'] = mean max(0, actual_hours - promised_hours) at dealership in [obs-14d, obs)",
+      "semantic_difference": "Materially different: original V1 measures customer-level days past mean service interval; the Phase 8 proxy measured 14-day dealership-level bay delay hours.",
+      "exact_v2_reconstructable": true,
+      "pit_safe_without_future_info": true,
+      "missing_history_behavior": "0.0 when customer has < 2 completed ROs with event_ts < observation_date AND recorded_ts < observation_date."
+    }
+  },
+  "reconstructed_lateness_5seed_summary": {
+    "logistic_regression": {
+      "v1_pr_auc": {
+        "mean": 0.8126,
+        "std": 0.0
+      },
+      "v2_pr_auc": {
+        "mean": 0.8126,
+        "std": 0.0
+      },
+      "delta_pr_auc": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_roc_auc": {
+        "mean": 0.6949,
+        "std": 0.0
+      },
+      "v2_roc_auc": {
+        "mean": 0.6949,
+        "std": 0.0
+      },
+      "delta_roc_auc": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_acc": {
+        "mean": 0.698,
+        "std": 0.0
+      },
+      "v2_acc": {
+        "mean": 0.698,
+        "std": 0.0
+      },
+      "delta_acc": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_prec": {
+        "mean": 0.698,
+        "std": 0.0
+      },
+      "v2_prec": {
+        "mean": 0.698,
+        "std": 0.0
+      },
+      "delta_prec": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_rec": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "v2_rec": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "delta_rec": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_spec": {
+        "mean": 0.0004,
+        "std": 0.0
+      },
+      "v2_spec": {
+        "mean": 0.0004,
+        "std": 0.0
+      },
+      "delta_spec": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_f1": {
+        "mean": 0.8222,
+        "std": 0.0
+      },
+      "v2_f1": {
+        "mean": 0.8222,
+        "std": 0.0
+      },
+      "delta_f1": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_cal_logloss": {
+        "mean": 0.5624,
+        "std": 0.0
+      },
+      "v2_cal_logloss": {
+        "mean": 0.5624,
+        "std": 0.0
+      },
+      "delta_cal_logloss": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_raw_brier": {
+        "mean": 0.1916,
+        "std": 0.0
+      },
+      "v2_raw_brier": {
+        "mean": 0.1916,
+        "std": 0.0
+      },
+      "delta_raw_brier": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_cal_brier": {
+        "mean": 0.1897,
+        "std": 0.0
+      },
+      "v2_cal_brier": {
+        "mean": 0.1897,
+        "std": 0.0
+      },
+      "delta_cal_brier": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_cal_ece": {
+        "mean": 0.0172,
+        "std": 0.0
+      },
+      "v2_cal_ece": {
+        "mean": 0.0172,
+        "std": 0.0
+      },
+      "delta_cal_ece": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "xgboost": {
+      "v1_pr_auc": {
+        "mean": 0.8434,
+        "std": 0.0013
+      },
+      "v2_pr_auc": {
+        "mean": 0.8409,
+        "std": 0.0012
+      },
+      "delta_pr_auc": {
+        "mean": -0.0024,
+        "std": 0.0021
+      },
+      "v1_roc_auc": {
+        "mean": 0.7133,
+        "std": 0.0015
+      },
+      "v2_roc_auc": {
+        "mean": 0.7085,
+        "std": 0.0018
+      },
+      "delta_roc_auc": {
+        "mean": -0.0048,
+        "std": 0.002
+      },
+      "v1_acc": {
+        "mean": 0.6991,
+        "std": 0.0018
+      },
+      "v2_acc": {
+        "mean": 0.6983,
+        "std": 0.001
+      },
+      "delta_acc": {
+        "mean": -0.0008,
+        "std": 0.0019
+      },
+      "v1_prec": {
+        "mean": 0.7008,
+        "std": 0.004
+      },
+      "v2_prec": {
+        "mean": 0.7004,
+        "std": 0.0025
+      },
+      "delta_prec": {
+        "mean": -0.0004,
+        "std": 0.0034
+      },
+      "v1_rec": {
+        "mean": 0.9928,
+        "std": 0.0093
+      },
+      "v2_rec": {
+        "mean": 0.9923,
+        "std": 0.0067
+      },
+      "delta_rec": {
+        "mean": -0.0005,
+        "std": 0.0074
+      },
+      "v1_spec": {
+        "mean": 0.0205,
+        "std": 0.0276
+      },
+      "v2_spec": {
+        "mean": 0.0191,
+        "std": 0.0183
+      },
+      "delta_spec": {
+        "mean": -0.0014,
+        "std": 0.0229
+      },
+      "v1_f1": {
+        "mean": 0.8216,
+        "std": 0.0005
+      },
+      "v2_f1": {
+        "mean": 0.8211,
+        "std": 0.0006
+      },
+      "delta_f1": {
+        "mean": -0.0005,
+        "std": 0.0004
+      },
+      "v1_cal_logloss": {
+        "mean": 0.552,
+        "std": 0.0008
+      },
+      "v2_cal_logloss": {
+        "mean": 0.5554,
+        "std": 0.0012
+      },
+      "delta_cal_logloss": {
+        "mean": 0.0033,
+        "std": 0.001
+      },
+      "v1_raw_brier": {
+        "mean": 0.1895,
+        "std": 0.0005
+      },
+      "v2_raw_brier": {
+        "mean": 0.1909,
+        "std": 0.0005
+      },
+      "delta_raw_brier": {
+        "mean": 0.0014,
+        "std": 0.0006
+      },
+      "v1_cal_brier": {
+        "mean": 0.1861,
+        "std": 0.0003
+      },
+      "v2_cal_brier": {
+        "mean": 0.1875,
+        "std": 0.0005
+      },
+      "delta_cal_brier": {
+        "mean": 0.0014,
+        "std": 0.0004
+      },
+      "v1_cal_ece": {
+        "mean": 0.0168,
+        "std": 0.0022
+      },
+      "v2_cal_ece": {
+        "mean": 0.0186,
+        "std": 0.0039
+      },
+      "delta_cal_ece": {
+        "mean": 0.0017,
+        "std": 0.005
+      }
+    },
+    "catboost": {
+      "v1_pr_auc": {
+        "mean": 0.844,
+        "std": 0.0032
+      },
+      "v2_pr_auc": {
+        "mean": 0.8466,
+        "std": 0.0014
+      },
+      "delta_pr_auc": {
+        "mean": 0.0026,
+        "std": 0.0029
+      },
+      "v1_roc_auc": {
+        "mean": 0.72,
+        "std": 0.0007
+      },
+      "v2_roc_auc": {
+        "mean": 0.7198,
+        "std": 0.0019
+      },
+      "delta_roc_auc": {
+        "mean": -0.0002,
+        "std": 0.002
+      },
+      "v1_acc": {
+        "mean": 0.7011,
+        "std": 0.0028
+      },
+      "v2_acc": {
+        "mean": 0.7051,
+        "std": 0.0027
+      },
+      "delta_acc": {
+        "mean": 0.0041,
+        "std": 0.0022
+      },
+      "v1_prec": {
+        "mean": 0.7046,
+        "std": 0.0056
+      },
+      "v2_prec": {
+        "mean": 0.7106,
+        "std": 0.0053
+      },
+      "delta_prec": {
+        "mean": 0.0059,
+        "std": 0.0055
+      },
+      "v1_rec": {
+        "mean": 0.9845,
+        "std": 0.0123
+      },
+      "v2_rec": {
+        "mean": 0.9746,
+        "std": 0.0114
+      },
+      "delta_rec": {
+        "mean": -0.0099,
+        "std": 0.0126
+      },
+      "v1_spec": {
+        "mean": 0.0461,
+        "std": 0.0374
+      },
+      "v2_spec": {
+        "mean": 0.0824,
+        "std": 0.0342
+      },
+      "delta_spec": {
+        "mean": 0.0363,
+        "std": 0.0363
+      },
+      "v1_f1": {
+        "mean": 0.8213,
+        "std": 0.0006
+      },
+      "v2_f1": {
+        "mean": 0.8219,
+        "std": 0.0009
+      },
+      "delta_f1": {
+        "mean": 0.0005,
+        "std": 0.0008
+      },
+      "v1_cal_logloss": {
+        "mean": 0.5488,
+        "std": 0.0007
+      },
+      "v2_cal_logloss": {
+        "mean": 0.5493,
+        "std": 0.0009
+      },
+      "delta_cal_logloss": {
+        "mean": 0.0005,
+        "std": 0.0013
+      },
+      "v1_raw_brier": {
+        "mean": 0.1883,
+        "std": 0.0003
+      },
+      "v2_raw_brier": {
+        "mean": 0.1886,
+        "std": 0.0003
+      },
+      "delta_raw_brier": {
+        "mean": 0.0003,
+        "std": 0.0003
+      },
+      "v1_cal_brier": {
+        "mean": 0.1847,
+        "std": 0.0001
+      },
+      "v2_cal_brier": {
+        "mean": 0.1849,
+        "std": 0.0004
+      },
+      "delta_cal_brier": {
+        "mean": 0.0002,
+        "std": 0.0004
+      },
+      "v1_cal_ece": {
+        "mean": 0.0206,
+        "std": 0.0024
+      },
+      "v2_cal_ece": {
+        "mean": 0.0234,
+        "std": 0.0032
+      },
+      "delta_cal_ece": {
+        "mean": 0.0029,
+        "std": 0.0031
+      }
+    }
+  },
+  "reconstructed_lateness_paired_ci95_5seed": {
+    "logistic_regression": {
+      "delta_pr_auc": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_roc_auc": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_accuracy": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_precision": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_recall": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_specificity": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_f1": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_log_loss": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_raw_brier": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_cal_brier": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_ece": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "xgboost": {
+      "delta_pr_auc": {
+        "mean": -0.0027,
+        "ci_low": -0.004,
+        "ci_high": -0.0013
+      },
+      "delta_roc_auc": {
+        "mean": -0.0048,
+        "ci_low": -0.0061,
+        "ci_high": -0.0036
+      },
+      "delta_accuracy": {
+        "mean": -0.0008,
+        "ci_low": -0.0017,
+        "ci_high": 0.0
+      },
+      "delta_precision": {
+        "mean": 0.0004,
+        "ci_low": -0.0001,
+        "ci_high": 0.0009
+      },
+      "delta_recall": {
+        "mean": -0.0035,
+        "ci_low": -0.0044,
+        "ci_high": -0.0027
+      },
+      "delta_specificity": {
+        "mean": 0.0053,
+        "ci_low": 0.0032,
+        "ci_high": 0.0076
+      },
+      "delta_f1": {
+        "mean": -0.0009,
+        "ci_low": -0.0014,
+        "ci_high": -0.0004
+      },
+      "delta_log_loss": {
+        "mean": 0.0033,
+        "ci_low": 0.0026,
+        "ci_high": 0.0039
+      },
+      "delta_raw_brier": {
+        "mean": 0.0014,
+        "ci_low": 0.0012,
+        "ci_high": 0.0016
+      },
+      "delta_cal_brier": {
+        "mean": 0.0014,
+        "ci_low": 0.0011,
+        "ci_high": 0.0017
+      },
+      "delta_ece": {
+        "mean": 0.0007,
+        "ci_low": -0.003,
+        "ci_high": 0.0048
+      }
+    },
+    "catboost": {
+      "delta_pr_auc": {
+        "mean": 0.0004,
+        "ci_low": -0.0012,
+        "ci_high": 0.0019
+      },
+      "delta_roc_auc": {
+        "mean": -0.0,
+        "ci_low": -0.0018,
+        "ci_high": 0.0015
+      },
+      "delta_accuracy": {
+        "mean": 0.0055,
+        "ci_low": 0.0037,
+        "ci_high": 0.0075
+      },
+      "delta_precision": {
+        "mean": 0.0104,
+        "ci_low": 0.0095,
+        "ci_high": 0.0115
+      },
+      "delta_recall": {
+        "mean": -0.0223,
+        "ci_low": -0.0241,
+        "ci_high": -0.0206
+      },
+      "delta_specificity": {
+        "mean": 0.0698,
+        "ci_low": 0.0658,
+        "ci_high": 0.0744
+      },
+      "delta_f1": {
+        "mean": -0.0006,
+        "ci_low": -0.0017,
+        "ci_high": 0.0005
+      },
+      "delta_log_loss": {
+        "mean": 0.0005,
+        "ci_low": -0.0005,
+        "ci_high": 0.0016
+      },
+      "delta_raw_brier": {
+        "mean": 0.0003,
+        "ci_low": -0.0,
+        "ci_high": 0.0005
+      },
+      "delta_cal_brier": {
+        "mean": 0.0002,
+        "ci_low": -0.0002,
+        "ci_high": 0.0005
+      },
+      "delta_ece": {
+        "mean": 0.0059,
+        "ci_low": 0.0022,
+        "ci_high": 0.0096
+      }
+    }
+  },
+  "proxy_lateness_5seed_summary": {
+    "logistic_regression": {
+      "v1_pr_auc": {
+        "mean": 0.8183,
+        "std": 0.0063
+      },
+      "v2_pr_auc": {
+        "mean": 0.8183,
+        "std": 0.0063
+      },
+      "delta_pr_auc": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_roc_auc": {
+        "mean": 0.6955,
+        "std": 0.0012
+      },
+      "v2_roc_auc": {
+        "mean": 0.6955,
+        "std": 0.0012
+      },
+      "delta_roc_auc": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_acc": {
+        "mean": 0.6979,
+        "std": 0.0
+      },
+      "v2_acc": {
+        "mean": 0.6979,
+        "std": 0.0
+      },
+      "delta_acc": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_prec": {
+        "mean": 0.6979,
+        "std": 0.0
+      },
+      "v2_prec": {
+        "mean": 0.6979,
+        "std": 0.0
+      },
+      "delta_prec": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_rec": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "v2_rec": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "delta_rec": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_spec": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v2_spec": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "delta_spec": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_f1": {
+        "mean": 0.8221,
+        "std": 0.0
+      },
+      "v2_f1": {
+        "mean": 0.8221,
+        "std": 0.0
+      },
+      "delta_f1": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_cal_logloss": {
+        "mean": 0.5625,
+        "std": 0.0004
+      },
+      "v2_cal_logloss": {
+        "mean": 0.5625,
+        "std": 0.0004
+      },
+      "delta_cal_logloss": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_raw_brier": {
+        "mean": 0.1915,
+        "std": 0.0
+      },
+      "v2_raw_brier": {
+        "mean": 0.1915,
+        "std": 0.0
+      },
+      "delta_raw_brier": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_cal_brier": {
+        "mean": 0.1896,
+        "std": 0.0002
+      },
+      "v2_cal_brier": {
+        "mean": 0.1896,
+        "std": 0.0002
+      },
+      "delta_cal_brier": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "v1_cal_ece": {
+        "mean": 0.0189,
+        "std": 0.0027
+      },
+      "v2_cal_ece": {
+        "mean": 0.0189,
+        "std": 0.0027
+      },
+      "delta_cal_ece": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "xgboost": {
+      "v1_pr_auc": {
+        "mean": 0.8436,
+        "std": 0.0007
+      },
+      "v2_pr_auc": {
+        "mean": 0.8417,
+        "std": 0.001
+      },
+      "delta_pr_auc": {
+        "mean": -0.0019,
+        "std": 0.0012
+      },
+      "v1_roc_auc": {
+        "mean": 0.7135,
+        "std": 0.0017
+      },
+      "v2_roc_auc": {
+        "mean": 0.711,
+        "std": 0.0018
+      },
+      "delta_roc_auc": {
+        "mean": -0.0025,
+        "std": 0.0022
+      },
+      "v1_acc": {
+        "mean": 0.6987,
+        "std": 0.0014
+      },
+      "v2_acc": {
+        "mean": 0.698,
+        "std": 0.0006
+      },
+      "delta_acc": {
+        "mean": -0.0007,
+        "std": 0.0019
+      },
+      "v1_prec": {
+        "mean": 0.6999,
+        "std": 0.0032
+      },
+      "v2_prec": {
+        "mean": 0.6985,
+        "std": 0.0006
+      },
+      "delta_prec": {
+        "mean": -0.0015,
+        "std": 0.0031
+      },
+      "v1_rec": {
+        "mean": 0.995,
+        "std": 0.0083
+      },
+      "v2_rec": {
+        "mean": 0.9984,
+        "std": 0.0022
+      },
+      "delta_rec": {
+        "mean": 0.0034,
+        "std": 0.0063
+      },
+      "v1_spec": {
+        "mean": 0.0143,
+        "std": 0.0229
+      },
+      "v2_spec": {
+        "mean": 0.0041,
+        "std": 0.0049
+      },
+      "delta_spec": {
+        "mean": -0.0102,
+        "std": 0.0202
+      },
+      "v1_f1": {
+        "mean": 0.8217,
+        "std": 0.0008
+      },
+      "v2_f1": {
+        "mean": 0.8219,
+        "std": 0.0005
+      },
+      "delta_f1": {
+        "mean": 0.0002,
+        "std": 0.0005
+      },
+      "v1_cal_logloss": {
+        "mean": 0.5515,
+        "std": 0.0007
+      },
+      "v2_cal_logloss": {
+        "mean": 0.5533,
+        "std": 0.0009
+      },
+      "delta_cal_logloss": {
+        "mean": 0.0017,
+        "std": 0.0009
+      },
+      "v1_raw_brier": {
+        "mean": 0.1885,
+        "std": 0.0004
+      },
+      "v2_raw_brier": {
+        "mean": 0.1893,
+        "std": 0.0005
+      },
+      "delta_raw_brier": {
+        "mean": 0.0008,
+        "std": 0.0005
+      },
+      "v1_cal_brier": {
+        "mean": 0.1858,
+        "std": 0.0004
+      },
+      "v2_cal_brier": {
+        "mean": 0.1865,
+        "std": 0.0003
+      },
+      "delta_cal_brier": {
+        "mean": 0.0007,
+        "std": 0.0004
+      },
+      "v1_cal_ece": {
+        "mean": 0.0175,
+        "std": 0.0024
+      },
+      "v2_cal_ece": {
+        "mean": 0.0187,
+        "std": 0.0022
+      },
+      "delta_cal_ece": {
+        "mean": 0.0012,
+        "std": 0.0025
+      }
+    },
+    "catboost": {
+      "v1_pr_auc": {
+        "mean": 0.8438,
+        "std": 0.0029
+      },
+      "v2_pr_auc": {
+        "mean": 0.8422,
+        "std": 0.0043
+      },
+      "delta_pr_auc": {
+        "mean": -0.0015,
+        "std": 0.0063
+      },
+      "v1_roc_auc": {
+        "mean": 0.718,
+        "std": 0.0008
+      },
+      "v2_roc_auc": {
+        "mean": 0.716,
+        "std": 0.0021
+      },
+      "delta_roc_auc": {
+        "mean": -0.002,
+        "std": 0.0021
+      },
+      "v1_acc": {
+        "mean": 0.6992,
+        "std": 0.0013
+      },
+      "v2_acc": {
+        "mean": 0.7008,
+        "std": 0.0027
+      },
+      "delta_acc": {
+        "mean": 0.0015,
+        "std": 0.0032
+      },
+      "v1_prec": {
+        "mean": 0.7005,
+        "std": 0.0028
+      },
+      "v2_prec": {
+        "mean": 0.7033,
+        "std": 0.005
+      },
+      "delta_prec": {
+        "mean": 0.0028,
+        "std": 0.0055
+      },
+      "v1_rec": {
+        "mean": 0.9943,
+        "std": 0.0066
+      },
+      "v2_rec": {
+        "mean": 0.9883,
+        "std": 0.0104
+      },
+      "delta_rec": {
+        "mean": -0.006,
+        "std": 0.0108
+      },
+      "v1_spec": {
+        "mean": 0.0174,
+        "std": 0.0196
+      },
+      "v2_spec": {
+        "mean": 0.0363,
+        "std": 0.0326
+      },
+      "delta_spec": {
+        "mean": 0.0189,
+        "std": 0.0353
+      },
+      "v1_f1": {
+        "mean": 0.8219,
+        "std": 0.0003
+      },
+      "v2_f1": {
+        "mean": 0.8217,
+        "std": 0.0006
+      },
+      "delta_f1": {
+        "mean": -0.0002,
+        "std": 0.0003
+      },
+      "v1_cal_logloss": {
+        "mean": 0.5512,
+        "std": 0.0023
+      },
+      "v2_cal_logloss": {
+        "mean": 0.5516,
+        "std": 0.0018
+      },
+      "delta_cal_logloss": {
+        "mean": 0.0004,
+        "std": 0.0035
+      },
+      "v1_raw_brier": {
+        "mean": 0.1875,
+        "std": 0.0001
+      },
+      "v2_raw_brier": {
+        "mean": 0.188,
+        "std": 0.0003
+      },
+      "delta_raw_brier": {
+        "mean": 0.0005,
+        "std": 0.0004
+      },
+      "v1_cal_brier": {
+        "mean": 0.1853,
+        "std": 0.0003
+      },
+      "v2_cal_brier": {
+        "mean": 0.1856,
+        "std": 0.0004
+      },
+      "delta_cal_brier": {
+        "mean": 0.0003,
+        "std": 0.0006
+      },
+      "v1_cal_ece": {
+        "mean": 0.0221,
+        "std": 0.0028
+      },
+      "v2_cal_ece": {
+        "mean": 0.0217,
+        "std": 0.0028
+      },
+      "delta_cal_ece": {
+        "mean": -0.0003,
+        "std": 0.0039
+      }
+    }
+  },
+  "proxy_lateness_paired_ci95_5seed": {
+    "logistic_regression": {
+      "delta_pr_auc": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_roc_auc": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_accuracy": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_precision": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_recall": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_specificity": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_f1": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_log_loss": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_raw_brier": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_cal_brier": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "delta_ece": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "xgboost": {
+      "delta_pr_auc": {
+        "mean": -0.0018,
+        "ci_low": -0.0029,
+        "ci_high": -0.0004
+      },
+      "delta_roc_auc": {
+        "mean": -0.0023,
+        "ci_low": -0.0034,
+        "ci_high": -0.0012
+      },
+      "delta_accuracy": {
+        "mean": -0.0003,
+        "ci_low": -0.0009,
+        "ci_high": 0.0002
+      },
+      "delta_precision": {
+        "mean": -0.0006,
+        "ci_low": -0.0008,
+        "ci_high": -0.0003
+      },
+      "delta_recall": {
+        "mean": 0.0012,
+        "ci_low": 0.0007,
+        "ci_high": 0.0017
+      },
+      "delta_specificity": {
+        "mean": -0.0038,
+        "ci_low": -0.0049,
+        "ci_high": -0.0026
+      },
+      "delta_f1": {
+        "mean": 0.0,
+        "ci_low": -0.0003,
+        "ci_high": 0.0003
+      },
+      "delta_log_loss": {
+        "mean": 0.0017,
+        "ci_low": 0.0013,
+        "ci_high": 0.0022
+      },
+      "delta_raw_brier": {
+        "mean": 0.0008,
+        "ci_low": 0.0006,
+        "ci_high": 0.001
+      },
+      "delta_cal_brier": {
+        "mean": 0.0007,
+        "ci_low": 0.0005,
+        "ci_high": 0.0009
+      },
+      "delta_ece": {
+        "mean": 0.0011,
+        "ci_low": -0.0015,
+        "ci_high": 0.0036
+      }
+    },
+    "catboost": {
+      "delta_pr_auc": {
+        "mean": -0.0022,
+        "ci_low": -0.0039,
+        "ci_high": -0.0007
+      },
+      "delta_roc_auc": {
+        "mean": -0.0017,
+        "ci_low": -0.0032,
+        "ci_high": -0.0002
+      },
+      "delta_accuracy": {
+        "mean": 0.002,
+        "ci_low": 0.0007,
+        "ci_high": 0.0032
+      },
+      "delta_precision": {
+        "mean": 0.004,
+        "ci_low": 0.0034,
+        "ci_high": 0.0047
+      },
+      "delta_recall": {
+        "mean": -0.0091,
+        "ci_low": -0.0103,
+        "ci_high": -0.008
+      },
+      "delta_specificity": {
+        "mean": 0.0278,
+        "ci_low": 0.0252,
+        "ci_high": 0.031
+      },
+      "delta_f1": {
+        "mean": -0.0003,
+        "ci_low": -0.0011,
+        "ci_high": 0.0003
+      },
+      "delta_log_loss": {
+        "mean": 0.0004,
+        "ci_low": -0.0009,
+        "ci_high": 0.0019
+      },
+      "delta_raw_brier": {
+        "mean": 0.0005,
+        "ci_low": 0.0003,
+        "ci_high": 0.0007
+      },
+      "delta_cal_brier": {
+        "mean": 0.0003,
+        "ci_low": -0.0,
+        "ci_high": 0.0006
+      },
+      "delta_ece": {
+        "mean": -0.0005,
+        "ci_low": -0.0026,
+        "ci_high": 0.0018
+      }
+    }
+  },
+  "independence_verification": {
+    "all_pairs_distinct_memory": true,
+    "max_abs_diff_cal_across_all": 0.36935313648265256,
+    "min_max_abs_diff_cal": 0.0
+  }
+}

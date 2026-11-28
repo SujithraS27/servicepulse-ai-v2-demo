@@ -1,0 +1,87 @@
+{
+  "dataset_version": "v2.0",
+  "seed": 42,
+  "elapsed_seconds": 33.74,
+  "sim_start_date": "2023-01-01",
+  "sim_end_date": "2025-07-31",
+  "mature_due_cutoff": "2025-07-01",
+  "table_counts": {
+    "dealerships": 5,
+    "service_advisors": 35,
+    "customers": 25000,
+    "vehicles": 27486,
+    "contact_preference_events": 27966,
+    "appointments": 63359,
+    "cancellations_no_shows": 10760,
+    "repair_orders": 55811,
+    "walkin_repair_orders": 3212,
+    "service_lines": 105441,
+    "payments_invoices": 54037,
+    "reminders": 114876,
+    "reminder_responses": 70409,
+    "feedback_complaints": 18211,
+    "target_windows_total": 140095,
+    "target_windows_mature": 135149,
+    "target_windows_immature": 4946,
+    "ground_truth_rows": 135149
+  },
+  "split_stats": {
+    "train": {
+      "target_windows": 74915,
+      "unique_customers": 25000,
+      "skip_rate": 0.6152
+    },
+    "validation": {
+      "target_windows": 20586,
+      "unique_customers": 19123,
+      "skip_rate": 0.6724
+    },
+    "calibration": {
+      "target_windows": 14911,
+      "unique_customers": 14160,
+      "skip_rate": 0.6747
+    },
+    "test": {
+      "target_windows": 24737,
+      "unique_customers": 21996,
+      "skip_rate": 0.6919
+    }
+  },
+  "arm_stats": {
+    "none": {
+      "count": 20273,
+      "share": 0.15,
+      "booked_rate": 0.3671,
+      "attended_rate": 0.2974,
+      "skip_rate": 0.7272
+    },
+    "reminder": {
+      "count": 47299,
+      "share": 0.35,
+      "booked_rate": 0.4632,
+      "attended_rate": 0.3873,
+      "skip_rate": 0.6468
+    },
+    "proof_flex_slot": {
+      "count": 27019,
+      "share": 0.1999,
+      "booked_rate": 0.5073,
+      "attended_rate": 0.4359,
+      "skip_rate": 0.6024
+    },
+    "discount": {
+      "count": 27044,
+      "share": 0.2001,
+      "booked_rate": 0.5468,
+      "attended_rate": 0.4366,
+      "skip_rate": 0.6015
+    },
+    "advisor_call": {
+      "count": 13514,
+      "share": 0.1,
+      "booked_rate": 0.4081,
+      "attended_rate": 0.345,
+      "skip_rate": 0.6827
+    }
+  }
+}

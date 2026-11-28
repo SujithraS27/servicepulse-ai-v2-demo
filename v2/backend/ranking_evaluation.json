@@ -1,0 +1,228 @@
+{
+  "test_n": 8657,
+  "test_prevalence": 0.6979,
+  "models_5seed_ranking": {
+    "logistic_regression": {
+      "precision_at_10": {
+        "mean": 0.8938,
+        "std": 0.0
+      },
+      "recall_at_10": {
+        "mean": 0.1281,
+        "std": 0.0
+      },
+      "lift_at_10": {
+        "mean": 1.2806,
+        "std": 0.0
+      },
+      "precision_at_20": {
+        "mean": 0.8908,
+        "std": 0.0
+      },
+      "recall_at_20": {
+        "mean": 0.2552,
+        "std": 0.0
+      },
+      "lift_at_20": {
+        "mean": 1.2764,
+        "std": 0.0
+      }
+    },
+    "random_forest": {
+      "precision_at_10": {
+        "mean": 0.9236,
+        "std": 0.0043
+      },
+      "recall_at_10": {
+        "mean": 0.1324,
+        "std": 0.0006
+      },
+      "lift_at_10": {
+        "mean": 1.3233,
+        "std": 0.0061
+      },
+      "precision_at_20": {
+        "mean": 0.9116,
+        "std": 0.0025
+      },
+      "recall_at_20": {
+        "mean": 0.2612,
+        "std": 0.0007
+      },
+      "lift_at_20": {
+        "mean": 1.3062,
+        "std": 0.0036
+      }
+    },
+    "xgboost": {
+      "precision_at_10": {
+        "mean": 0.9212,
+        "std": 0.003
+      },
+      "recall_at_10": {
+        "mean": 0.132,
+        "std": 0.0004
+      },
+      "lift_at_10": {
+        "mean": 1.32,
+        "std": 0.0043
+      },
+      "precision_at_20": {
+        "mean": 0.9128,
+        "std": 0.0037
+      },
+      "recall_at_20": {
+        "mean": 0.2615,
+        "std": 0.0011
+      },
+      "lift_at_20": {
+        "mean": 1.3078,
+        "std": 0.0054
+      }
+    },
+    "lightgbm": {
+      "precision_at_10": {
+        "mean": 0.915,
+        "std": 0.0047
+      },
+      "recall_at_10": {
+        "mean": 0.1311,
+        "std": 0.0007
+      },
+      "lift_at_10": {
+        "mean": 1.311,
+        "std": 0.0068
+      },
+      "precision_at_20": {
+        "mean": 0.9011,
+        "std": 0.0119
+      },
+      "recall_at_20": {
+        "mean": 0.2582,
+        "std": 0.0034
+      },
+      "lift_at_20": {
+        "mean": 1.2911,
+        "std": 0.0171
+      }
+    },
+    "catboost": {
+      "precision_at_10": {
+        "mean": 0.9203,
+        "std": 0.0031
+      },
+      "recall_at_10": {
+        "mean": 0.1319,
+        "std": 0.0004
+      },
+      "lift_at_10": {
+        "mean": 1.3186,
+        "std": 0.0044
+      },
+      "precision_at_20": {
+        "mean": 0.9095,
+        "std": 0.0056
+      },
+      "recall_at_20": {
+        "mean": 0.2606,
+        "std": 0.0016
+      },
+      "lift_at_20": {
+        "mean": 1.3032,
+        "std": 0.0081
+      }
+    }
+  },
+  "seed42_catboost_deciles": [
+    {
+      "decile": 1,
+      "customers": 866,
+      "actual_skip_rate": 0.9215,
+      "predicted_avg_risk": 0.8782,
+      "precision": 0.9215,
+      "lift": 1.3203,
+      "cumulative_recall": 0.1321
+    },
+    {
+      "decile": 2,
+      "customers": 865,
+      "actual_skip_rate": 0.9029,
+      "predicted_avg_risk": 0.854,
+      "precision": 0.9029,
+      "lift": 1.2937,
+      "cumulative_recall": 0.2613
+    },
+    {
+      "decile": 3,
+      "customers": 866,
+      "actual_skip_rate": 0.8106,
+      "predicted_avg_risk": 0.8133,
+      "precision": 0.8106,
+      "lift": 1.1615,
+      "cumulative_recall": 0.3775
+    },
+    {
+      "decile": 4,
+      "customers": 866,
+      "actual_skip_rate": 0.7933,
+      "predicted_avg_risk": 0.7847,
+      "precision": 0.7933,
+      "lift": 1.1366,
+      "cumulative_recall": 0.4912
+    },
+    {
+      "decile": 5,
+      "customers": 865,
+      "actual_skip_rate": 0.7514,
+      "predicted_avg_risk": 0.7581,
+      "precision": 0.7514,
+      "lift": 1.0767,
+      "cumulative_recall": 0.5988
+    },
+    {
+      "decile": 6,
+      "customers": 866,
+      "actual_skip_rate": 0.6975,
+      "predicted_avg_risk": 0.7249,
+      "precision": 0.6975,
+      "lift": 0.9993,
+      "cumulative_recall": 0.6988
+    },
+    {
+      "decile": 7,
+      "customers": 866,
+      "actual_skip_rate": 0.6721,
+      "predicted_avg_risk": 0.6545,
+      "precision": 0.6721,
+      "lift": 0.9629,
+      "cumulative_recall": 0.7951
+    },
+    {
+      "decile": 8,
+      "customers": 866,
+      "actual_skip_rate": 0.5577,
+      "predicted_avg_risk": 0.5234,
+      "precision": 0.5577,
+      "lift": 0.7991,
+      "cumulative_recall": 0.875
+    },
+    {
+      "decile": 9,
+      "customers": 865,
+      "actual_skip_rate": 0.4382,
+      "predicted_avg_risk": 0.4497,
+      "precision": 0.4382,
+      "lift": 0.6278,
+      "cumulative_recall": 0.9378
+    },
+    {
+      "decile": 10,
+      "customers": 866,
+      "actual_skip_rate": 0.4342,
+      "predicted_avg_risk": 0.3817,
+      "precision": 0.4342,
+      "lift": 0.6221,
+      "cumulative_recall": 1.0
+    }
+  ]
+}
