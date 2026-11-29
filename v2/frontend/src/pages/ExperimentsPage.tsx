@@ -29,6 +29,43 @@ interface ExperimentsData {
   };
 }
 
+interface ClosedLoopData {
+  available?: boolean;
+  disclosure: string;
+  config?: {
+    epsilon: number;
+    holdout_rate: number;
+    max_pr_auc_drop: number;
+    max_brier_increase: number;
+    min_val_rows: number;
+    min_eff_sample_per_arm: number;
+    seeds: number[];
+  };
+  aggregate?: {
+    cumulative_incremental_completions_mean: number;
+    cumulative_incremental_completions_std: number;
+    cumulative_exploration_cost_mean: number;
+    cumulative_exploration_cost_std: number;
+    cumulative_incremental_net_value_mean: number;
+    cumulative_incremental_net_value_std: number;
+    total_promotions_across_seeds: number;
+  };
+  monthly_summary?: {
+    month: string;
+    policy_completion_rate_mean: number;
+    holdout_completion_rate_mean: number;
+    lift_mean: number;
+    incremental_completions_mean: number;
+    exploration_cost_mean: number;
+    incremental_net_value_mean: number;
+    promotions_across_seeds: number;
+    representative_reason: string;
+    challenger_val_pr_auc_mean: number;
+    challenger_val_brier_mean: number;
+    matured_feedback_mean: number;
+  }[];
+}
+
 const POLICY_LABELS: Record<string, string> = {
   blanket_reminder: "Blanket Reminders",
   blanket_discount: "Blanket Discounts",
@@ -39,11 +76,13 @@ const POLICY_LABELS: Record<string, string> = {
 
 export const ExperimentsPage: React.FC = () => {
   const [data, setData] = useState<ExperimentsData | null>(null);
+  const [closedLoop, setClosedLoop] = useState<ClosedLoopData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const load = () => {
     setError(null);
     api.get<ExperimentsData>("/experiments").then(setData).catch((e) => setError(e instanceof Error ? e.message : "Error"));
+    api.get<ClosedLoopData>("/closed-loop").then(setClosedLoop).catch(() => setClosedLoop(null));
   };
 
   useEffect(() => {
@@ -246,6 +285,123 @@ export const ExperimentsPage: React.FC = () => {
                 )}
               </tbody>
             </table>
+          </div>
+        </Card>
+      )}
+
+      {closedLoop?.available && closedLoop.monthly_summary && closedLoop.aggregate && (
+        <Card className="p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-semibold text-slate-100">
+                Closed-Loop Simulation (Score → Decide → Mature → Retrain)
+              </h2>
+              <p className="text-xs text-amber-300 mt-0.5">
+                Simulated feedback cycle on synthetic data; outcomes are drawn from the simulator, not observed customers.
+              </p>
+            </div>
+            <Badge variant="cyan">
+              5-Seed Monthly Loop (ε={closedLoop.config?.epsilon ?? 0.05}, {Math.round((closedLoop.config?.holdout_rate ?? 0.1) * 100)}% Holdout)
+            </Badge>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="rounded-lg bg-navy-950/70 border border-navy-700/60 p-3">
+              <div className="text-[11px] uppercase text-slate-400">Cumulative Inc. Completions</div>
+              <div className="text-lg font-mono font-semibold text-teal-300 mt-1">
+                +{closedLoop.aggregate.cumulative_incremental_completions_mean.toFixed(1)} ± {closedLoop.aggregate.cumulative_incremental_completions_std.toFixed(1)}
+              </div>
+            </div>
+            <div className="rounded-lg bg-navy-950/70 border border-navy-700/60 p-3">
+              <div className="text-[11px] uppercase text-slate-400">Cumulative Exploration Cost</div>
+              <div className="text-lg font-mono font-semibold text-amber-300 mt-1">
+                ${closedLoop.aggregate.cumulative_exploration_cost_mean.toLocaleString(undefined, { maximumFractionDigits: 0 })} ± ${closedLoop.aggregate.cumulative_exploration_cost_std.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+              </div>
+            </div>
+            <div className="rounded-lg bg-navy-950/70 border border-navy-700/60 p-3">
+              <div className="text-[11px] uppercase text-slate-400">Cumulative Inc. Net Value</div>
+              <div className="text-lg font-mono font-semibold text-cyan-300 mt-1">
+                ${closedLoop.aggregate.cumulative_incremental_net_value_mean.toLocaleString(undefined, { maximumFractionDigits: 0 })} ± ${closedLoop.aggregate.cumulative_incremental_net_value_std.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+              </div>
+            </div>
+            <div className="rounded-lg bg-navy-950/70 border border-navy-700/60 p-3">
+              <div className="text-[11px] uppercase text-slate-400">Promotion Gate Passes</div>
+              <div className="text-lg font-mono font-semibold text-slate-100 mt-1">
+                {closedLoop.aggregate.total_promotions_across_seeds} / {(closedLoop.config?.seeds?.length ?? 5) * closedLoop.monthly_summary.length} cycles
+              </div>
+            </div>
+          </div>
+
+          <div className="h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart
+                data={closedLoop.monthly_summary.map((m) => ({
+                  month: m.month,
+                  policy_pct: Number((m.policy_completion_rate_mean * 100).toFixed(2)),
+                  holdout_pct: Number((m.holdout_completion_rate_mean * 100).toFixed(2)),
+                }))}
+                margin={{ left: 8, right: 16, top: 8, bottom: 8 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                <XAxis dataKey="month" stroke="#94a3b8" tick={{ fontSize: 11 }} />
+                <YAxis
+                  stroke="#94a3b8"
+                  tick={{ fontSize: 11 }}
+                  domain={["auto", "auto"]}
+                  tickFormatter={(v) => `${v}%`}
+                />
+                <Tooltip
+                  contentStyle={{ backgroundColor: "#0f172a", border: "1px solid #334155", fontSize: 12 }}
+                  formatter={(value: number) => `${value.toFixed(2)}%`}
+                />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Line type="monotone" dataKey="policy_pct" name="Policy Completion Rate (%)" stroke="#22d3ee" strokeWidth={2.5} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="holdout_pct" name="10% Holdout Baseline (%)" stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={2} dot={{ r: 3 }} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+
+          <div className="table-wrapper" tabIndex={0} role="region" aria-label="Monthly Closed-Loop Simulation Results">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-navy-600 uppercase text-slate-400">
+                <tr>
+                  <th className="px-3 py-2">Month</th>
+                  <th className="px-3 py-2 text-right">Policy Rate</th>
+                  <th className="px-3 py-2 text-right">Holdout Rate</th>
+                  <th className="px-3 py-2 text-right">Lift (pp)</th>
+                  <th className="px-3 py-2 text-right">Inc. Comp.</th>
+                  <th className="px-3 py-2 text-right">Exp. Cost</th>
+                  <th className="px-3 py-2 text-right">Matured Rows</th>
+                  <th className="px-3 py-2 text-right">Promotions</th>
+                  <th className="px-3 py-2">Gate Status / Reason</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-navy-700/60">
+                {closedLoop.monthly_summary.map((m) => (
+                  <tr key={m.month} className="hover:bg-navy-800/50">
+                    <td className="px-3 py-2 font-mono text-slate-100">{m.month}</td>
+                    <td className="px-3 py-2 text-right font-mono text-cyan-300">{(m.policy_completion_rate_mean * 100).toFixed(2)}%</td>
+                    <td className="px-3 py-2 text-right font-mono text-slate-300">{(m.holdout_completion_rate_mean * 100).toFixed(2)}%</td>
+                    <td className="px-3 py-2 text-right font-mono text-teal-300">{(m.lift_mean * 100).toFixed(2)} pp</td>
+                    <td className="px-3 py-2 text-right font-mono text-slate-200">{m.incremental_completions_mean.toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right font-mono text-amber-300">${m.exploration_cost_mean.toFixed(0)}</td>
+                    <td className="px-3 py-2 text-right font-mono text-slate-300">{m.matured_feedback_mean.toFixed(0)}</td>
+                    <td className="px-3 py-2 text-right font-mono text-slate-200">{m.promotions_across_seeds}/5</td>
+                    <td className="px-3 py-2 text-slate-300 font-mono text-[11px]">{m.representative_reason}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="rounded bg-navy-950/70 border border-navy-700/60 p-3 text-xs text-slate-300 space-y-1">
+            <div className="font-semibold text-slate-200">Promotion Gate &amp; Guardrail Rules</div>
+            <div>
+              • Each monthly challenger is trained on an expanding window of matured outcomes only (<code className="text-cyan-300">due_date + 30d ≤ cycle_date</code>) and must pass all checks before replacing the active scorer: validation rows ≥ {(closedLoop.config?.min_val_rows ?? 2000).toLocaleString()}, Kish ESS ≥ {closedLoop.config?.min_eff_sample_per_arm ?? 30} per arm, PR-AUC drop ≤ {closedLoop.config?.max_pr_auc_drop ?? 0.005}, and Brier increase ≤ {closedLoop.config?.max_brier_increase ?? 0.002}.
+            </div>
+            <div>
+              • Early cycles (<span className="font-mono">2025-01</span> to <span className="font-mono">2025-03</span>) have zero matured closed-loop outcomes, so the gate blocks promotion and keeps the frozen V2 incumbent; exploration is strictly disabled on Sleeping Dogs, opted-out customers, and missing-consent channels.
+            </div>
           </div>
         </Card>
       )}

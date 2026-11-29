@@ -1,0 +1,522 @@
+{
+  "disclosure": "Simulated feedback cycle on synthetic data; outcomes are drawn from the simulator, not observed customers.",
+  "config": {
+    "epsilon": 0.05,
+    "holdout_rate": 0.1,
+    "max_pr_auc_drop": 0.005,
+    "max_brier_increase": 0.002,
+    "min_val_rows": 2000,
+    "min_eff_sample_per_arm": 30.0,
+    "seeds": [
+      42,
+      123,
+      456,
+      789,
+      2026
+    ],
+    "n_bootstrap": 200
+  },
+  "aggregate": {
+    "cumulative_incremental_completions_mean": 743.35,
+    "cumulative_incremental_completions_std": 143.98,
+    "cumulative_exploration_cost_mean": 5579.4,
+    "cumulative_exploration_cost_std": 455.64,
+    "cumulative_incremental_net_value_mean": 35931.27,
+    "cumulative_incremental_net_value_std": 18771.23,
+    "total_promotions_across_seeds": 10
+  },
+  "monthly_summary": [
+    {
+      "month": "2025-01",
+      "policy_completion_rate_mean": 0.3856,
+      "policy_completion_rate_std": 0.0078,
+      "holdout_completion_rate_mean": 0.3796,
+      "holdout_completion_rate_std": 0.0473,
+      "lift_mean": 0.006,
+      "lift_std": 0.0501,
+      "incremental_completions_mean": 13.23,
+      "incremental_completions_std": 110.64,
+      "exploration_cost_mean": 522.4,
+      "incremental_net_value_mean": -4270.67,
+      "promotions_across_seeds": 0,
+      "representative_reason": "insufficient_effective_sample_size(min_arm_ess=0.0<30.0); pr_auc_regression(delta=-0.0062<-0.0050)",
+      "challenger_val_pr_auc_mean": 0.81248,
+      "challenger_val_brier_mean": 0.19673,
+      "matured_feedback_mean": 0.0
+    },
+    {
+      "month": "2025-02",
+      "policy_completion_rate_mean": 0.3782,
+      "policy_completion_rate_std": 0.0089,
+      "holdout_completion_rate_mean": 0.3521,
+      "holdout_completion_rate_std": 0.0299,
+      "lift_mean": 0.0261,
+      "lift_std": 0.0275,
+      "incremental_completions_mean": 109.99,
+      "incremental_completions_std": 115.09,
+      "exploration_cost_mean": 999.8,
+      "incremental_net_value_mean": 1969.95,
+      "promotions_across_seeds": 0,
+      "representative_reason": "insufficient_effective_sample_size(min_arm_ess=0.0<30.0); pr_auc_regression(delta=-0.0120<-0.0050)",
+      "challenger_val_pr_auc_mean": 0.81133,
+      "challenger_val_brier_mean": 0.19669,
+      "matured_feedback_mean": 0.0
+    },
+    {
+      "month": "2025-03",
+      "policy_completion_rate_mean": 0.3661,
+      "policy_completion_rate_std": 0.0021,
+      "holdout_completion_rate_mean": 0.3305,
+      "holdout_completion_rate_std": 0.0113,
+      "lift_mean": 0.0355,
+      "lift_std": 0.0114,
+      "incremental_completions_mean": 164.25,
+      "incremental_completions_std": 52.9,
+      "exploration_cost_mean": 1125.8,
+      "incremental_net_value_mean": 7915.94,
+      "promotions_across_seeds": 0,
+      "representative_reason": "insufficient_effective_sample_size(min_arm_ess=0.0<30.0); pr_auc_regression(delta=-0.0119<-0.0050)",
+      "challenger_val_pr_auc_mean": 0.81,
+      "challenger_val_brier_mean": 0.19676,
+      "matured_feedback_mean": 0.0
+    },
+    {
+      "month": "2025-04",
+      "policy_completion_rate_mean": 0.3638,
+      "policy_completion_rate_std": 0.0063,
+      "holdout_completion_rate_mean": 0.3282,
+      "holdout_completion_rate_std": 0.0134,
+      "lift_mean": 0.0357,
+      "lift_std": 0.0177,
+      "incremental_completions_mean": 157.29,
+      "incremental_completions_std": 78.06,
+      "exploration_cost_mean": 1193.0,
+      "incremental_net_value_mean": 9758.67,
+      "promotions_across_seeds": 2,
+      "representative_reason": "insufficient_effective_sample_size(min_arm_ess=25.1<30.0)",
+      "challenger_val_pr_auc_mean": 0.81208,
+      "challenger_val_brier_mean": 0.19594,
+      "matured_feedback_mean": 5147.0
+    },
+    {
+      "month": "2025-05",
+      "policy_completion_rate_mean": 0.3617,
+      "policy_completion_rate_std": 0.0063,
+      "holdout_completion_rate_mean": 0.3146,
+      "holdout_completion_rate_std": 0.0191,
+      "lift_mean": 0.0471,
+      "lift_std": 0.016,
+      "incremental_completions_mean": 208.01,
+      "incremental_completions_std": 71.27,
+      "exploration_cost_mean": 1127.8,
+      "incremental_net_value_mean": 15191.9,
+      "promotions_across_seeds": 3,
+      "representative_reason": "all_gates_passed",
+      "challenger_val_pr_auc_mean": 0.81212,
+      "challenger_val_brier_mean": 0.19587,
+      "matured_feedback_mean": 4955.0
+    },
+    {
+      "month": "2025-06",
+      "policy_completion_rate_mean": 0.372,
+      "policy_completion_rate_std": 0.0135,
+      "holdout_completion_rate_mean": 0.3347,
+      "holdout_completion_rate_std": 0.0248,
+      "lift_mean": 0.0373,
+      "lift_std": 0.0254,
+      "incremental_completions_mean": 90.58,
+      "incremental_completions_std": 61.78,
+      "exploration_cost_mean": 610.6,
+      "incremental_net_value_mean": 5365.48,
+      "promotions_across_seeds": 5,
+      "representative_reason": "all_gates_passed",
+      "challenger_val_pr_auc_mean": 0.81634,
+      "challenger_val_brier_mean": 0.19538,
+      "matured_feedback_mean": 5129.0
+    }
+  ],
+  "seed_42_detail": {
+    "seed": 42,
+    "monthly": [
+      {
+        "seed": 42,
+        "month": "2025-01",
+        "total_rows": 2443,
+        "matured_feedback_count": 0,
+        "ess_by_arm": {
+          "none": 0.0,
+          "reminder": 0.0,
+          "proof_flex_slot": 0.0,
+          "discount": 0.0,
+          "advisor_call": 0.0
+        },
+        "incumbent_val_pr_auc": 0.81585,
+        "incumbent_val_brier": 0.19601,
+        "challenger_val_pr_auc": 0.80962,
+        "challenger_val_brier": 0.19733,
+        "promoted": false,
+        "promotion_reason": "insufficient_effective_sample_size(min_arm_ess=0.0<30.0); pr_auc_regression(delta=-0.0062<-0.0050)",
+        "active_model": "incumbent_catboost_v2",
+        "holdout_eval": {
+          "policy_size": 2203,
+          "holdout_size": 240,
+          "policy_completion_rate": 0.3963,
+          "holdout_completion_rate": 0.3583,
+          "completion_rate_lift": {
+            "point": 0.0379,
+            "ci_low": -0.0278,
+            "ci_high": 0.1056
+          },
+          "incremental_completions": {
+            "point": 83.5917,
+            "ci_low": -61.053,
+            "ci_high": 232.6517
+          },
+          "exploration_cost": 491.0,
+          "policy_mean_net_value": 44.83,
+          "holdout_mean_net_value": 43.0,
+          "incremental_net_value": {
+            "point": 4032.0,
+            "ci_low": -13234.3589,
+            "ci_high": 21734.3008
+          },
+          "explored_count": 66,
+          "guardrail_blocked_count": 257
+        }
+      },
+      {
+        "seed": 42,
+        "month": "2025-02",
+        "total_rows": 4670,
+        "matured_feedback_count": 0,
+        "ess_by_arm": {
+          "none": 0.0,
+          "reminder": 0.0,
+          "proof_flex_slot": 0.0,
+          "discount": 0.0,
+          "advisor_call": 0.0
+        },
+        "incumbent_val_pr_auc": 0.81585,
+        "incumbent_val_brier": 0.19601,
+        "challenger_val_pr_auc": 0.80386,
+        "challenger_val_brier": 0.19725,
+        "promoted": false,
+        "promotion_reason": "insufficient_effective_sample_size(min_arm_ess=0.0<30.0); pr_auc_regression(delta=-0.0120<-0.0050)",
+        "active_model": "incumbent_catboost_v2",
+        "holdout_eval": {
+          "policy_size": 4222,
+          "holdout_size": 448,
+          "policy_completion_rate": 0.3693,
+          "holdout_completion_rate": 0.3214,
+          "completion_rate_lift": {
+            "point": 0.0478,
+            "ci_low": -0.0023,
+            "ci_high": 0.0989
+          },
+          "incremental_completions": {
+            "point": 201.9286,
+            "ci_low": -9.8916,
+            "ci_high": 417.5533
+          },
+          "exploration_cost": 1207.0,
+          "policy_mean_net_value": 41.76,
+          "holdout_mean_net_value": 38.57,
+          "incremental_net_value": {
+            "point": 13462.4286,
+            "ci_low": -11880.7206,
+            "ci_high": 39408.625
+          },
+          "explored_count": 147,
+          "guardrail_blocked_count": 461
+        }
+      },
+      {
+        "seed": 42,
+        "month": "2025-03",
+        "total_rows": 5122,
+        "matured_feedback_count": 0,
+        "ess_by_arm": {
+          "none": 0.0,
+          "reminder": 0.0,
+          "proof_flex_slot": 0.0,
+          "discount": 0.0,
+          "advisor_call": 0.0
+        },
+        "incumbent_val_pr_auc": 0.81585,
+        "incumbent_val_brier": 0.19601,
+        "challenger_val_pr_auc": 0.80396,
+        "challenger_val_brier": 0.19723,
+        "promoted": false,
+        "promotion_reason": "insufficient_effective_sample_size(min_arm_ess=0.0<30.0); pr_auc_regression(delta=-0.0119<-0.0050)",
+        "active_model": "incumbent_catboost_v2",
+        "holdout_eval": {
+          "policy_size": 4632,
+          "holdout_size": 490,
+          "policy_completion_rate": 0.369,
+          "holdout_completion_rate": 0.3224,
+          "completion_rate_lift": {
+            "point": 0.0465,
+            "ci_low": 0.0027,
+            "ci_high": 0.0912
+          },
+          "incremental_completions": {
+            "point": 215.4163,
+            "ci_low": 12.6705,
+            "ci_high": 423.5176
+          },
+          "exploration_cost": 1127.0,
+          "policy_mean_net_value": 41.74,
+          "holdout_mean_net_value": 38.69,
+          "incremental_net_value": {
+            "point": 14105.9592,
+            "ci_low": -10047.4197,
+            "ci_high": 39186.4153
+          },
+          "explored_count": 137,
+          "guardrail_blocked_count": 589
+        }
+      },
+      {
+        "seed": 42,
+        "month": "2025-04",
+        "total_rows": 4908,
+        "matured_feedback_count": 5147,
+        "ess_by_arm": {
+          "none": 490.0,
+          "reminder": 71.22,
+          "proof_flex_slot": 116.37,
+          "discount": 84.59,
+          "advisor_call": 25.07
+        },
+        "incumbent_val_pr_auc": 0.81585,
+        "incumbent_val_brier": 0.19601,
+        "challenger_val_pr_auc": 0.81511,
+        "challenger_val_brier": 0.19618,
+        "promoted": false,
+        "promotion_reason": "insufficient_effective_sample_size(min_arm_ess=25.1<30.0)",
+        "active_model": "incumbent_catboost_v2",
+        "holdout_eval": {
+          "policy_size": 4391,
+          "holdout_size": 517,
+          "policy_completion_rate": 0.3546,
+          "holdout_completion_rate": 0.3501,
+          "completion_rate_lift": {
+            "point": 0.0045,
+            "ci_low": -0.035,
+            "ci_high": 0.0471
+          },
+          "incremental_completions": {
+            "point": 19.7253,
+            "ci_low": -153.8095,
+            "ci_high": 206.3173
+          },
+          "exploration_cost": 1382.0,
+          "policy_mean_net_value": 41.12,
+          "holdout_mean_net_value": 42.01,
+          "incremental_net_value": {
+            "point": -3913.9594,
+            "ci_low": -24539.8198,
+            "ci_high": 18016.1221
+          },
+          "explored_count": 138,
+          "guardrail_blocked_count": 511
+        }
+      },
+      {
+        "seed": 42,
+        "month": "2025-05",
+        "total_rows": 4914,
+        "matured_feedback_count": 4955,
+        "ess_by_arm": {
+          "none": 1038.0,
+          "reminder": 136.08,
+          "proof_flex_slot": 227.82,
+          "discount": 168.96,
+          "advisor_call": 56.96
+        },
+        "incumbent_val_pr_auc": 0.81585,
+        "incumbent_val_brier": 0.19601,
+        "challenger_val_pr_auc": 0.81497,
+        "challenger_val_brier": 0.19574,
+        "promoted": true,
+        "promotion_reason": "all_gates_passed",
+        "active_model": "challenger_2025-05",
+        "holdout_eval": {
+          "policy_size": 4428,
+          "holdout_size": 486,
+          "policy_completion_rate": 0.3591,
+          "holdout_completion_rate": 0.2963,
+          "completion_rate_lift": {
+            "point": 0.0628,
+            "ci_low": 0.021,
+            "ci_high": 0.1059
+          },
+          "incremental_completions": {
+            "point": 278.0,
+            "ci_low": 93.0254,
+            "ci_high": 469.1084
+          },
+          "exploration_cost": 969.0,
+          "policy_mean_net_value": 41.28,
+          "holdout_mean_net_value": 35.56,
+          "incremental_net_value": {
+            "point": 25339.0,
+            "ci_low": 3424.7553,
+            "ci_high": 47981.1966
+          },
+          "explored_count": 114,
+          "guardrail_blocked_count": 585
+        }
+      },
+      {
+        "seed": 42,
+        "month": "2025-06",
+        "total_rows": 2680,
+        "matured_feedback_count": 5129,
+        "ess_by_arm": {
+          "none": 1626.0,
+          "reminder": 209.86,
+          "proof_flex_slot": 315.41,
+          "discount": 239.8,
+          "advisor_call": 91.46
+        },
+        "incumbent_val_pr_auc": 0.81497,
+        "incumbent_val_brier": 0.19574,
+        "challenger_val_pr_auc": 0.81625,
+        "challenger_val_brier": 0.19555,
+        "promoted": true,
+        "promotion_reason": "all_gates_passed",
+        "active_model": "challenger_2025-06",
+        "holdout_eval": {
+          "policy_size": 2430,
+          "holdout_size": 250,
+          "policy_completion_rate": 0.3494,
+          "holdout_completion_rate": 0.312,
+          "completion_rate_lift": {
+            "point": 0.0374,
+            "ci_low": -0.0274,
+            "ci_high": 0.0973
+          },
+          "incremental_completions": {
+            "point": 90.84,
+            "ci_low": -66.612,
+            "ci_high": 236.0194
+          },
+          "exploration_cost": 610.0,
+          "policy_mean_net_value": 40.05,
+          "holdout_mean_net_value": 37.44,
+          "incremental_net_value": {
+            "point": 6335.8,
+            "ci_low": -12422.64,
+            "ci_high": 23546.982
+          },
+          "explored_count": 71,
+          "guardrail_blocked_count": 265
+        }
+      }
+    ],
+    "cumulative_incremental_completions": 889.5,
+    "cumulative_exploration_cost": 5786.0,
+    "cumulative_incremental_net_value": 59361.23,
+    "promotions_count": 2,
+    "final_ess_by_arm": {
+      "none": 1626.0,
+      "reminder": 209.86,
+      "proof_flex_slot": 315.41,
+      "discount": 239.8,
+      "advisor_call": 91.46
+    },
+    "final_arm_ipw_estimates": {
+      "none": 50.0369,
+      "reminder": 44.8889,
+      "proof_flex_slot": 41.8001,
+      "discount": 33.8584,
+      "advisor_call": 23.4391
+    },
+    "heldout_ipw_qini": {
+      "available": true,
+      "n_eval": 19638,
+      "n_treated": 14513,
+      "n_control": 5125,
+      "ipw_auqc": -0.00884,
+      "ipw_qini_coeff": -0.00473
+    }
+  },
+  "per_seed_totals": [
+    {
+      "seed": 42,
+      "cumulative_incremental_completions": 889.5,
+      "cumulative_exploration_cost": 5786.0,
+      "cumulative_incremental_net_value": 59361.23,
+      "promotions_count": 2,
+      "heldout_ipw_qini": {
+        "available": true,
+        "n_eval": 19638,
+        "n_treated": 14513,
+        "n_control": 5125,
+        "ipw_auqc": -0.00884,
+        "ipw_qini_coeff": -0.00473
+      }
+    },
+    {
+      "seed": 123,
+      "cumulative_incremental_completions": 756.03,
+      "cumulative_exploration_cost": 5493.0,
+      "cumulative_incremental_net_value": 35363.03,
+      "promotions_count": 3,
+      "heldout_ipw_qini": {
+        "available": true,
+        "n_eval": 19691,
+        "n_treated": 17118,
+        "n_control": 2573,
+        "ipw_auqc": 0.01187,
+        "ipw_qini_coeff": -0.00357
+      }
+    },
+    {
+      "seed": 456,
+      "cumulative_incremental_completions": 519.98,
+      "cumulative_exploration_cost": 6153.0,
+      "cumulative_incremental_net_value": 10641.0,
+      "promotions_count": 1,
+      "heldout_ipw_qini": {
+        "available": true,
+        "n_eval": 19676,
+        "n_treated": 17148,
+        "n_control": 2528,
+        "ipw_auqc": 0.02188,
+        "ipw_qini_coeff": 0.00773
+      }
+    },
+    {
+      "seed": 789,
+      "cumulative_incremental_completions": 844.26,
+      "cumulative_exploration_cost": 5557.0,
+      "cumulative_incremental_net_value": 47576.35,
+      "promotions_count": 3,
+      "heldout_ipw_qini": {
+        "available": true,
+        "n_eval": 19526,
+        "n_treated": 16939,
+        "n_control": 2587,
+        "ipw_auqc": 0.00639,
+        "ipw_qini_coeff": 0.00131
+      }
+    },
+    {
+      "seed": 2026,
+      "cumulative_incremental_completions": 706.98,
+      "cumulative_exploration_cost": 4908.0,
+      "cumulative_incremental_net_value": 26714.74,
+      "promotions_count": 1,
+      "heldout_ipw_qini": {
+        "available": true,
+        "n_eval": 19606,
+        "n_treated": 17544,
+        "n_control": 2062,
+        "ipw_auqc": 0.03197,
+        "ipw_qini_coeff": -3e-05
+      }
+    }
+  ]
+}

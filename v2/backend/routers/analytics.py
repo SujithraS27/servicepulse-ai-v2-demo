@@ -61,9 +61,18 @@ def simulator_what_if(req: SimulatorRequest) -> SimulatorResponse:
     return SimulatorResponse(**res)
 
 
+from v2.closed_loop.service import get_closed_loop_summary
+
+
 @router.get("/experiments")
 def experiment_analytics() -> Dict[str, Any]:
     return get_experiment_analytics()
+
+
+@router.get("/closed-loop")
+def closed_loop_simulation() -> Dict[str, Any]:
+    """Additive endpoint returning precomputed 5-seed simulated closed-loop results."""
+    return get_closed_loop_summary()
 
 
 @router.get("/model-performance")

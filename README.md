@@ -268,7 +268,8 @@ python -m pytest v2/tests -v
   - All data and counterfactual outcomes are synthetic; `proof_flex_slot` Qini AUQC (`-3.00 ± 9.39`) is statistically indistinguishable from zero.
   - Wallet Gap *"Potentially serviced elsewhere"* carries `Low` confidence and does not claim proof of competitor visits.
   - Business-cost threshold sensitivity (`0.42`) relies on illustrative cost assumptions (`$15` FP / `$24` FN) requiring dealer validation.
-- **Planned / Not Built**:
-  - **Contextual Bandit** online exploration/policy updates (planned, **not implemented**).
-  - **Automated Monthly Retraining** & drift-triggered pipelines (planned, **not implemented**).
-  - **Live 10%-Holdout Dealership Pilot** ([v2/PILOT_VALIDATION_PLAN.md](v2/PILOT_VALIDATION_PLAN.md)).
+- **Planned / Real-World Production Features**:
+  - Real-customer CRM orchestration and production monthly model retraining pipelines remain **planned** for a real pilot ([v2/PILOT_VALIDATION_PLAN.md](v2/PILOT_VALIDATION_PLAN.md)).
+- **Simulated Closed-Loop Feedback Cycle (`v2/closed_loop/`, `artifacts/closed_loop/`)**:
+  - Simulated feedback cycle on synthetic data; outcomes are drawn from the simulator, not observed customers.
+  - Across 5 seeds (`42, 123, 456, 789, 2026`) and 6 monthly `test` cohorts (`2025-01`–`2025-06`), an IPW-weighted `EpsilonGreedyBandit` (`ε = 0.05`, `10%` holdout, strict Sleeping Dog/consent/capacity guardrails) and expanding-window monthly challenger retrainer (`min_val_rows >= 2,000`, `ESS >= 30/arm`, `PR-AUC drop <= 0.005`, `Brier increase <= 0.002`) yield `+743.35 ± 143.98` cumulative incremental completions, `$5,579.40 ± $455.64` exploration cost, `+$35,931.27 ± $18,771.23` incremental net value, and `10` promotion-gate passes (exposed via `GET /api/v2/closed-loop` on **Experiment Analytics**).
