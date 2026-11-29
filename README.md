@@ -192,8 +192,6 @@ All metrics below are **synthetic-data results** evaluated on held-out `test` wi
 ├── README.md                          # Project overview & deployment documentation
 └── v2/
     ├── README.md                      # Detailed V2 run & testing reference
-    ├── DEMO_SCRIPT.md                 # 3-minute hackathon walkthrough script
-    ├── DEMO_SCRIPT_60S.md             # 60-second recording script
     ├── PILOT_VALIDATION_PLAN.md       # Proposed 10%-holdout dealership pilot plan
     ├── FINAL_SUBMISSION_POLISH_REPORT.md
     ├── requirements_v2.txt
@@ -254,8 +252,6 @@ python -m pytest v2/tests -v
 ## 13. Documentation Index
 
 - [v2/README.md](v2/README.md) — V2 execution, packaging scope, and deck alignment notes
-- [v2/DEMO_SCRIPT.md](v2/DEMO_SCRIPT.md) — 3-minute live demo walkthrough
-- [v2/DEMO_SCRIPT_60S.md](v2/DEMO_SCRIPT_60S.md) — 60-second demo recording script
 - [v2/PILOT_VALIDATION_PLAN.md](v2/PILOT_VALIDATION_PLAN.md) — Proposed 10%-holdout dealership pilot protocol
 - [v2/FINAL_SUBMISSION_POLISH_REPORT.md](v2/FINAL_SUBMISSION_POLISH_REPORT.md) — Final polish & verification report
 - [v2/docs/MODEL_IMPROVEMENT_REPORT.md](v2/docs/MODEL_IMPROVEMENT_REPORT.md) — Generator audit, ranking metrics, business-cost threshold sensitivity

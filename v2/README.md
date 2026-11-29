@@ -294,8 +294,6 @@ Requires the uncompacted research databases (`v2/db/servicepulse_v2.db`, `v2/db/
 ---
 
 ## 17. Documentation Index
-- [DEMO_SCRIPT.md](DEMO_SCRIPT.md) — 3-minute hackathon walkthrough
-- [DEMO_SCRIPT_60S.md](DEMO_SCRIPT_60S.md) — 60-second recording script
 - [PILOT_VALIDATION_PLAN.md](PILOT_VALIDATION_PLAN.md) — Proposed 10%-holdout real dealership pilot
 - [FINAL_SUBMISSION_POLISH_REPORT.md](FINAL_SUBMISSION_POLISH_REPORT.md) — Final polish & verification report
 - [docs/MODEL_IMPROVEMENT_REPORT.md](docs/MODEL_IMPROVEMENT_REPORT.md) — Simulator audit, Precision@k/Lift@k, business-cost threshold sensitivity
