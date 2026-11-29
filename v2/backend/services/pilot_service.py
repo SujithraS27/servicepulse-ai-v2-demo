@@ -208,9 +208,8 @@ def get_pilot_design_summary(
             "plus_3pp": bench_3pp,
             "plus_5pp": bench_5pp,
             "discrepancy_note": (
-                f"At baseline_rate={baseline_rate:.3f} (matching V2 Overview's 33.7% observed completion rate), "
-                f"this exact pooled-H0/unpooled-H1 formula yields {bench_3pp['total_n']:,} (+3 pp) and {bench_5pp['total_n']:,} (+5 pp), "
-                f"slightly above the ~20,900 / ~7,650 planning approximations (which correspond to a ~30% baseline rate)."
+                "At a 30% baseline the same formula gives about 21,070 (+3 pp) and 7,740 (+5 pp); "
+                "the 33.7% default matches the observed completion rate."
             ),
         },
         "randomisation_preview": {

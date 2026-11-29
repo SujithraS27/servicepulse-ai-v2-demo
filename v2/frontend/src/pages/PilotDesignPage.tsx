@@ -275,6 +275,10 @@ export const PilotDesignPage: React.FC = () => {
             </div>
           ))}
         </div>
+
+        <p className="text-xs text-slate-300">
+          Randomisation occurs after baseline eligibility and consent checks. Sleeping Dog suppression is applied within the treatment arm; consent restrictions apply to both arms.
+        </p>
       </Card>
 
       {/* 3. Readiness Checklist & 4. Configurable Proposed Stop Rules */}

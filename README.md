@@ -278,12 +278,14 @@ Note: The submitted deck proposed different thresholds (below 30%, 30–65%, and
 When the estimated net value of an intervention is less than or equal to zero (`NV <= 0`), the system retains the standard reminder (`reminder`) rather than recommending a negative-value intervention.
 
 ### D. Roadmap items (Planned, Not Implemented)
-- Role-based authentication and access control.
+- Role-based authentication and operational permissions.
 - Full signal-to-action rule table.
-- CRM integration and advisor task routing.
-- Automated outcomes-back integration from real dealerships.
+- CRM and advisor worklist integration, including manager review and task routing.
+- Real dealership data integration and outcome capture (repair orders, reminder logs, consent, and service-completion outcomes).
 - Customer-level KPI panels for wallet share, declined-work conversion, opt-outs and satisfaction.
-- Days-to-due risk curves and recommended contact timing windows.
+- Contact-timing recommendations, days-to-due risk curves, and additional operational KPI monitoring.
+
+- **Pilot Design & Planned Progression (`Pilot Design` page, `GET /api/v2/pilot-design`):** Planning demonstration only (no dealership pilot has been conducted). Using the `33.7%` baseline service-completion rate, `90:10` unequal allocation, `5%` two-sided significance, and `80%` power, the two-proportion z-test estimates **`22,224`** customers (`20,001` treatment; `2,223` holdout) for `+3 pp` and **`8,117`** customers (`7,305` treatment; `812` holdout) for `+5 pp`. Planned progression: **shadow mode → randomised 90:10 test → closed-loop learning using real pilot outcomes**, subject to safeguards and validation.
 
 ---
 

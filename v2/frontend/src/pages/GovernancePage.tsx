@@ -247,13 +247,21 @@ export const GovernancePage: React.FC = () => {
       {/* Pilot-Phase Roadmap */}
       <Card className="p-5 space-y-2.5">
         <h2 className="text-sm font-semibold text-slate-100">Pilot-Phase Roadmap (Planned, Not Implemented)</h2>
-        <p className="text-xs text-slate-300">
-          The current closed-loop simulation uses synthetic outcomes and does not learn from real dealership customers. The following capabilities are scoped for a future dealership pilot phase:
+        <p className="text-xs text-amber-300">
+          The current closed-loop simulation uses synthetic outcomes and does not learn from real dealership customers.
         </p>
         <ul className="list-disc pl-5 text-xs text-slate-300 space-y-1">
-          <li>Days-to-due risk estimation and contact-timing windows.</li>
-          <li>Real dealership outcome capture and feedback integration.</li>
+          <li>Real dealership data integration and outcome capture, including repair orders, reminder logs, consent and service-completion outcomes.</li>
+          <li>CRM and advisor worklist integration, including manager review and task routing.</li>
+          <li>Role-based access and operational permissions.</li>
+          <li>Contact-timing recommendations and additional operational KPI monitoring.</li>
         </ul>
+        <p className="text-xs text-slate-300">
+          The current prototype demonstrates the architecture and promotion safeguards; these operational integrations require a real dealership pilot.
+        </p>
+        <p className="text-xs text-cyan-300">
+          See Pilot Design for the planned shadow-mode and randomised 90:10 test.
+        </p>
       </Card>
     </div>
   );
