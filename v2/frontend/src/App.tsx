@@ -10,6 +10,7 @@ import {
   FlaskConical,
   BarChart3,
   Activity,
+  ClipboardCheck,
 } from "lucide-react";
 import { api } from "./api/client";
 import type { HealthResponse } from "./types/api";
@@ -23,6 +24,7 @@ import { SimulatorPage } from "./pages/SimulatorPage";
 import { ExperimentsPage } from "./pages/ExperimentsPage";
 import { ModelPerformancePage } from "./pages/ModelPerformancePage";
 import { GovernancePage } from "./pages/GovernancePage";
+import { PilotDesignPage } from "./pages/PilotDesignPage";
 
 type NavKey =
   | "overview"
@@ -34,7 +36,8 @@ type NavKey =
   | "simulator"
   | "experiments"
   | "model-performance"
-  | "governance";
+  | "governance"
+  | "pilot-design";
 
 const NAV_ITEMS: { key: NavKey; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { key: "overview", label: "Overview", icon: LayoutDashboard },
@@ -47,6 +50,7 @@ const NAV_ITEMS: { key: NavKey; label: string; icon: React.ComponentType<{ class
   { key: "experiments", label: "Experiment Analytics", icon: FlaskConical },
   { key: "model-performance", label: "Model Performance", icon: BarChart3 },
   { key: "governance", label: "Data Quality & Risks", icon: Activity },
+  { key: "pilot-design", label: "Pilot Design", icon: ClipboardCheck },
 ];
 
 export function App() {
@@ -79,6 +83,8 @@ export function App() {
         return <ModelPerformancePage />;
       case "governance":
         return <GovernancePage />;
+      case "pilot-design":
+        return <PilotDesignPage />;
     }
   };
 
@@ -127,15 +133,7 @@ export function App() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 p-5 lg:p-7 max-w-[1600px] w-full mx-auto space-y-5">
-        <div className="rounded-lg border border-amber-500/30 bg-amber-950/20 px-4 py-2 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2">
-          <span>
-            <strong>Simulated Demo Environment:</strong> All customer records, churn scores, uplift estimates, and intervention outcomes are synthetic V2 data.
-          </span>
-          <span className="font-mono text-[11px] text-amber-300/90">Synthetic V2 · No Real PII</span>
-        </div>
-        {renderPage()}
-      </main>
+      <main className="flex-1 min-w-0 p-5 lg:p-7 max-w-[1600px] w-full mx-auto">{renderPage()}</main>
     </div>
   );
 }
