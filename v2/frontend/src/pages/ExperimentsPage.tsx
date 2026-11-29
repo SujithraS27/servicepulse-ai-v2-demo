@@ -74,6 +74,21 @@ const POLICY_LABELS: Record<string, string> = {
   uplift_targeted: "Uplift-Targeted (V2)",
 };
 
+function formatGateReason(raw: string): string {
+  if (!raw || raw === "all_gates_passed") return "All promotion checks passed";
+  const parts = raw.split(";").map((s) => s.trim()).filter(Boolean);
+  const labels: string[] = [];
+  for (const p of parts) {
+    if (p.startsWith("insufficient_effective_sample_size")) labels.push("insufficient effective sample size");
+    else if (p.startsWith("pr_auc_regression")) labels.push("challenger failed PR-AUC check");
+    else if (p.startsWith("brier_regression")) labels.push("challenger failed calibration check");
+    else if (p.startsWith("val_rows_below_min")) labels.push("insufficient validation rows");
+    else if (p.startsWith("data_quality_failed")) labels.push("data quality check failed");
+    else labels.push(p);
+  }
+  return `Blocked: ${labels.join("; ")}`;
+}
+
 export const ExperimentsPage: React.FC = () => {
   const [data, setData] = useState<ExperimentsData | null>(null);
   const [closedLoop, setClosedLoop] = useState<ClosedLoopData | null>(null);
@@ -305,6 +320,10 @@ export const ExperimentsPage: React.FC = () => {
             </Badge>
           </div>
 
+          <p className="text-xs text-slate-300 leading-relaxed">
+            The simulated feedback loop runs end to end, evaluates matured outcomes, blocks model updates that fail predefined quality or sample-size checks, and retains the incumbent model when promotion criteria are not met. The recommended policy remains above the holdout in all six displayed monthly cycles. February and March&apos;s positive lift occurred without any challenger model promotions.
+          </p>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="rounded-lg bg-navy-950/70 border border-navy-700/60 p-3">
               <div className="text-[11px] uppercase text-slate-400">Cumulative Inc. Completions</div>
@@ -322,6 +341,9 @@ export const ExperimentsPage: React.FC = () => {
               <div className="text-[11px] uppercase text-slate-400">Cumulative Inc. Net Value</div>
               <div className="text-lg font-mono font-semibold text-cyan-300 mt-1">
                 ${closedLoop.aggregate.cumulative_incremental_net_value_mean.toLocaleString(undefined, { maximumFractionDigits: 0 })} ± ${closedLoop.aggregate.cumulative_incremental_net_value_std.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+              </div>
+              <div className="text-[11px] text-slate-400 mt-1">
+                Positive on average across five simulation seeds, with wide variation.
               </div>
             </div>
             <div className="rounded-lg bg-navy-950/70 border border-navy-700/60 p-3">
@@ -387,20 +409,35 @@ export const ExperimentsPage: React.FC = () => {
                     <td className="px-3 py-2 text-right font-mono text-amber-300">${m.exploration_cost_mean.toFixed(0)}</td>
                     <td className="px-3 py-2 text-right font-mono text-slate-300">{m.matured_feedback_mean.toFixed(0)}</td>
                     <td className="px-3 py-2 text-right font-mono text-slate-200">{m.promotions_across_seeds}/5</td>
-                    <td className="px-3 py-2 text-slate-300 font-mono text-[11px]">{m.representative_reason}</td>
+                    <td className="px-3 py-2 text-slate-300 text-xs" title={m.representative_reason}>
+                      {formatGateReason(m.representative_reason)}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <div className="rounded bg-navy-950/70 border border-navy-700/60 p-3 text-xs text-slate-300 space-y-1">
+          <div className="rounded bg-navy-950/70 border border-navy-700/60 p-3 text-xs text-slate-300 space-y-1.5">
             <div className="font-semibold text-slate-200">Promotion Gate &amp; Guardrail Rules</div>
             <div>
-              • Each monthly challenger is trained on an expanding window of matured outcomes only (<code className="text-cyan-300">due_date + 30d ≤ cycle_date</code>) and must pass all checks before replacing the active scorer: validation rows ≥ {(closedLoop.config?.min_val_rows ?? 2000).toLocaleString()}, Kish ESS ≥ {closedLoop.config?.min_eff_sample_per_arm ?? 30} per arm, PR-AUC drop ≤ {closedLoop.config?.max_pr_auc_drop ?? 0.005}, and Brier increase ≤ {closedLoop.config?.max_brier_increase ?? 0.002}.
+              • Each monthly challenger is trained on an expanding window of matured outcomes only (<code className="text-cyan-300">due_date + 30d ≤ cycle_date</code>) and must pass all checks before replacing the active scorer: validation rows ≥ {(closedLoop.config?.min_val_rows ?? 2000).toLocaleString()}, effective sample size ≥ {closedLoop.config?.min_eff_sample_per_arm ?? 30} per arm, PR-AUC drop ≤ {closedLoop.config?.max_pr_auc_drop ?? 0.005}, and Brier increase ≤ {closedLoop.config?.max_brier_increase ?? 0.002}.
             </div>
             <div>
-              • Early cycles (<span className="font-mono">2025-01</span> to <span className="font-mono">2025-03</span>) have zero matured closed-loop outcomes, so the gate blocks promotion and keeps the frozen V2 incumbent; exploration is strictly disabled on Sleeping Dogs, opted-out customers, and missing-consent channels.
+              • January–March had zero matured closed-loop outcomes, so promotion was blocked and the incumbent model was retained; exploration is strictly disabled on Sleeping Dogs, opted-out customers, and missing-consent channels.
+            </div>
+          </div>
+
+          <div className="rounded bg-navy-950/70 border border-navy-700/60 p-3 text-xs text-slate-300 space-y-1.5">
+            <div className="font-semibold text-slate-200">Comparing the Two Evaluation Setups (5-Policy Replay vs. Closed-Loop Simulation)</div>
+            <div>
+              • <strong>5-Policy Replay (+888.4 inc. completions, +$49.3K net contribution):</strong> Deterministic expected-probability evaluation on 100% of the 24,737 static test windows against a 100% Blanket Reminder baseline, with zero exploration (ε=0) and no holdout split.
+            </div>
+            <div>
+              • <strong>Closed-Loop Simulation (+743.4 ± 144.0 inc. completions, +$35,931 ± $18,771 net value):</strong> Stochastic Monte Carlo draws across six monthly cohorts (2025-01 to 2025-06) and five seeds, comparing the 90% policy group (ε=0.05 exploration, IPW bandit blending, monthly promotion gate) against a 10% customer-clustered holdout.
+            </div>
+            <div>
+              • <strong>Exploration-Cost Treatment:</strong> Realized net value in the closed-loop simulation already deducts the discount and contact costs of explored actions; the $5,579 ± $456 exploration cost is the incremental cost delta reported separately, not an unsubtracted charge. The difference between +$49.3K and +$35.9K reflects 90% vs. 100% coverage, stochastic draws vs. expected-value math, holdout variance, bandit/retraining dynamics, and embedded exploration costs.
             </div>
           </div>
         </Card>
