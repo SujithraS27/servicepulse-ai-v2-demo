@@ -277,10 +277,33 @@ Requires the uncompacted research databases (`v2/db/servicepulse_v2.db`, `v2/db/
 
 ---
 
+## Changes from the Submitted Deck
+
+### A. Action selection
+The submitted deck proposed a rule-based signal-to-action selector. The implemented prototype uses uplift estimates and net-value-based action selection rather than the full proposed rule-based signal-to-action table. The complete signal-to-action table—including manager call for price surprise or delay, one-tap rescheduling for repeat cancellers, and inspection-photo re-offer—remains a roadmap item, not an implemented capability.
+
+### B. Risk bands
+The implemented prototype uses the following churn risk thresholds:
+- **Low:** below 45%.
+- **Medium:** 45% to below 65%.
+- **High:** 65% or above.
+
+Note: The submitted deck proposed different thresholds (below 30%, 30–65%, and above 65%).
+
+### C. Net-value reminder behaviour
+When the estimated net value of an intervention is less than or equal to zero (`NV <= 0`), the system retains the standard reminder (`reminder`) rather than recommending a negative-value intervention. Predicted **Sleeping Dogs** and **opted-out** customers have **all** contact suppressed (`none`), including reminders, in both recommendations and policy replay.
+
+### D. Roadmap items (Planned, Not Implemented)
+- Role-based authentication and access control.
+- Full signal-to-action rule table.
+- CRM integration and advisor task routing.
+- Automated outcomes-back integration from real dealerships.
+- Customer-level KPI panels for wallet share, declined-work conversion, opt-outs and satisfaction.
+- Days-to-due risk curves and recommended contact timing windows.
+
 ## 15. Implementation Scope & Deck Alignment Notes
 
 - **Database Packaging Scope:** `14-table schema; 8 tables populated in this submission package.` (The full development workspace retains all 14 tables; the `< 20 MB` submission package retains the 8 serving tables: `customers`, `vehicles`, `dealerships`, `service_advisors`, `repair_orders`, `service_lines`, `payments_invoices`, `contact_preference_events`.)
-- **Change from Submitted Deck (`Net Value <= 0` Policy Rule):** When simulated incremental net value is `<= 0` (and the customer is neither opted out nor a predicted Sleeping Dog), V2 keeps the standard service reminder (`reminder`) with no extra outreach. Predicted **Sleeping Dogs** and **opted-out** customers have **all** contact suppressed (`none`), including reminders, in both recommendations and policy replay.
 - **Planned / Real-World Production Features:** Real-customer CRM orchestration and production monthly model retraining pipelines remain **planned** for a real pilot.
 - **Simulated Closed-Loop Feedback Cycle (`v2/closed_loop/`, `artifacts/closed_loop/`):** Simulated feedback cycle on synthetic data; outcomes are drawn from the simulator, not observed customers. The simulated feedback loop runs end to end, evaluates matured outcomes, blocks model updates that fail predefined quality or sample-size checks, and retains the incumbent model when promotion criteria are not met. The recommended policy remains above the holdout in all six displayed monthly cycles. January–March had zero matured closed-loop outcomes, so promotion was blocked and the incumbent model was retained; February and March's positive lift occurred without any challenger model promotions (`20` of `30` updates blocked across 5 seeds; `10` promotion checks passed). Across 5 seeds (`42, 123, 456, 789, 2026`) and 6 monthly `test` cohorts (`2025-01`–`2025-06`), the IPW-weighted `EpsilonGreedyBandit` (`ε = 0.05`, `10%` holdout) with canonical Sleeping Dog/consent/capacity guardrails and monthly promotion-gated challenger (`min_val_rows >= 2,000`, effective sample size `>= 30/arm`, `PR-AUC drop <= 0.005`, `Brier increase <= 0.002`) yields `+743.35 ± 143.98` incremental completions, `$5,579.40 ± $455.64` exploration cost, and `+$35,931.27 ± $18,771.23` incremental net value (positive on average across five simulation seeds, with wide variation; realized net value already deducts the discount and contact costs of explored actions). Unlike static 5-Policy Replay (`+888.4` completions, `+$49.3K` net contribution on `100%` of `24,737` windows with `ε = 0`), the closed-loop simulation evaluates `90%` policy coverage against a `10%` holdout using stochastic draws (`GET /api/v2/closed-loop`, rendered in **Experiment Analytics**).
 

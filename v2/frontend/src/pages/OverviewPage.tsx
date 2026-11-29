@@ -143,7 +143,10 @@ export const OverviewPage: React.FC = () => {
         </Card>
 
         <Card className="p-5">
-          <h2 className="text-sm font-semibold text-slate-200 mb-4">Service-Category Leakage (180-Day Gaps)</h2>
+          <h2 className="text-sm font-semibold text-slate-200 mb-1">Customers with a 180-Day Gap Flag, by Category</h2>
+          <p className="text-xs text-slate-400 mb-3">
+            This chart counts customers with a binary 180-day gap flag by service category. Wallet Gap uses category-specific due intervals and therefore reports a different measure.
+          </p>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.service_category_leakage} layout="vertical">

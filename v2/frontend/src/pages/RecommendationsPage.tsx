@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download } from "lucide-react";
 import { api } from "../api/client";
 import type { CustomerDetailResponse } from "../types/api";
 import { Badge, Card, ErrorState, LoadingState } from "../components/ui";
@@ -63,6 +63,16 @@ export const RecommendationsPage: React.FC = () => {
 
   const totalPages = Math.max(1, Math.ceil(data.total / 12));
 
+  const downloadWorklist = () => {
+    const qs = actionFilter !== "all" ? `?action=${encodeURIComponent(actionFilter)}` : "";
+    const link = document.createElement("a");
+    link.href = `/api/v2/recommendations/worklist.csv${qs}`;
+    link.download = "winback_worklist.csv";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -70,7 +80,17 @@ export const RecommendationsPage: React.FC = () => {
           <h1 className="text-xl font-semibold text-slate-50">Win-Back Recommendations</h1>
           <p className="text-sm text-slate-400">{data.simulated_note}</p>
         </div>
-        <Badge variant="cyan">{data.total.toLocaleString()} eligible records</Badge>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={downloadWorklist}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20 transition-colors"
+            title="Exports eligible, consent-compliant contact actions only (excludes Sleeping Dogs, opted-out, and >20/day advisor capacity; manager-review tags do not create tasks)."
+          >
+            <Download className="h-3.5 w-3.5" /> Download worklist (CSV)
+          </button>
+          <Badge variant="cyan">{data.total.toLocaleString()} eligible records</Badge>
+        </div>
       </div>
 
       {/* Action Summary Filter Cards */}

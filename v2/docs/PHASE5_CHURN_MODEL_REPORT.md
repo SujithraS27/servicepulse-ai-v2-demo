@@ -97,7 +97,7 @@ Using `true_p_skip_reminder` from `v2/db/ground_truth_v2.csv.gz` on the held-out
 
 ## 8. Paired V1 vs. V2 Churn Comparison (5 Seeds, Identical V2 Splits)
 
-Using [v2/evaluation/v1_adapter.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/evaluation/v1_adapter.py) (V1's 22-feature schema vs. V2's 59-feature 6-family schema on identical V2 reminder-only splits):
+Using `v2/evaluation/v1_adapter.py` (V1's 22-feature schema vs. V2's 59-feature 6-family schema on identical V2 reminder-only splits):
 
 | Model | V1 PR-AUC | V2 PR-AUC | Δ PR-AUC | V1 ROC-AUC | V2 ROC-AUC | Δ ROC-AUC | Δ Brier |
 |---|---:|---:|---:|---:|---:|---:|---:|

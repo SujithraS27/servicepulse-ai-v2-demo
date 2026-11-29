@@ -9,7 +9,7 @@
 
 ## 1. Injection Methodology & Exact Quality Problems Introduced
 
-[v2/data_quality/quality_injector.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/data_quality/quality_injector.py) reads the Phase 2 baseline in read-only mode (`mode=ro`) and writes a separate raw SQLite database (`PRAGMA foreign_keys=OFF`) without conditioning any defect or MNAR pattern on future churn outcomes (`skip`, `booked`, `attended`):
+`v2/data_quality/quality_injector.py` reads the Phase 2 baseline in read-only mode (`mode=ro`) and writes a separate raw SQLite database (`PRAGMA foreign_keys=OFF`) without conditioning any defect or MNAR pattern on future churn outcomes (`skip`, `booked`, `attended`):
 
 | Category | Target Table | Defect / Pattern | Injected Count |
 |---|---|---|---:|
@@ -32,7 +32,7 @@
 
 ## 2. Documented Cleaning Rules & Leakage Protection
 
-[v2/data_quality/cleaner.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/data_quality/cleaner.py) reads `servicepulse_v2_raw.db` (`mode=ro`) and applies deterministic rules while tracking every exclusion in `quarantined_records` (`4,296` total rows quarantined, never silently deleted):
+`v2/data_quality/cleaner.py` reads `servicepulse_v2_raw.db` (`mode=ro`) and applies deterministic rules while tracking every exclusion in `quarantined_records` (`4,296` total rows quarantined, never silently deleted):
 
 1. **Foreign-Key Validation & Orphan Quarantine**: Invalid `customer_id`/`ro_id` rows (and dependent child rows whose parent RO/appointment was quarantined) are moved to `quarantined_records` with `reason` (`orphan_fk`, `orphan_parent_ro`, `orphan_parent_appt`, `orphan_parent_reminder`).
 2. **Multi-Format Timestamp Parsing & Reversal Repair**: Parses ISO and messy string formats to standardized `%Y-%m-%d %H:%M:%S`. Irrecoverable dates (`123` ROs) are quarantined (`irrecoverable_timestamp`); reversed `ro_close_ts < event_ts` (`519` ROs) are clamped to `event_ts` and flagged `has_invalid_ts = 1`.

@@ -11,8 +11,8 @@ Strictly read-only audit. Zero source files, tests, models, datasets, databases,
 ---
 
 ## 3. Files & Artifacts Inspected
-- V2 Comparison Code: [v2/evaluation/v1_adapter.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/evaluation/v1_adapter.py), [v2/evaluation/run_phase5.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/evaluation/run_phase5.py), [v2/evaluation/run_phase6.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/evaluation/run_phase6.py).
-- Frozen V1 Reference: [backend/ml/dataset.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/backend/ml/dataset.py), [backend/ml/train.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/backend/ml/train.py), `artifacts/models/*.joblib`, `artifacts/metrics/*.json`.
+- V2 Comparison Code: `v2/evaluation/v1_adapter.py`, `v2/evaluation/run_phase5.py`, `v2/evaluation/run_phase6.py`.
+- Frozen V1 Reference: `backend/ml/dataset.py`, `backend/ml/train.py`, `artifacts/models/*.joblib`, `artifacts/metrics/*.json`.
 - Comparison Outputs: `v2/artifacts/metrics/phase5_v1_v2_paired.csv`, `v2/artifacts/phase6/v1_v2_common_22_paired.csv`, `v2/artifacts/phase6/phase6_summary.json`.
 
 ---

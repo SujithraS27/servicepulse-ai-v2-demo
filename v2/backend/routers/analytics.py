@@ -44,6 +44,9 @@ def customer_segments() -> Dict[str, Any]:
     return get_segments_summary()
 
 
+from v2.backend.services.worklist_service import get_recommendations_worklist_csv
+
+
 @router.get("/recommendations")
 def winback_recommendations(
     action: Optional[str] = Query(default=None),
@@ -51,6 +54,17 @@ def winback_recommendations(
     page_size: int = Query(default=15, ge=1, le=100),
 ) -> Dict[str, Any]:
     return get_recommendations_queue(action=action, page=page, page_size=page_size)
+
+
+@router.get("/recommendations/worklist.csv", response_class=PlainTextResponse)
+def winback_worklist_csv(action: Optional[str] = Query(default=None)) -> PlainTextResponse:
+    """Additive CSV worklist export preserving all consent, eligibility, Sleeping Dog, and capacity gates."""
+    csv_text = get_recommendations_worklist_csv(action=action)
+    return PlainTextResponse(
+        content=csv_text,
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="winback_worklist.csv"'},
+    )
 
 
 @router.post("/simulator/what-if", response_model=SimulatorResponse)

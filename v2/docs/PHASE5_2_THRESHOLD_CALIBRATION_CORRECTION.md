@@ -22,9 +22,9 @@ The Phase 5.1 Independent Audit found that `train_five_churn_models` selected `t
 ---
 
 ## 3. Exact Files & Functions Modified
-- [v2/models/churn_pipeline.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/models/churn_pipeline.py): Added `threshold_val_f1_raw` to `CalibratedWrapper`; updated `train_five_churn_models` to compute `p_va_cal` and select `threshold_val_f1` on `p_va_cal`.
-- [v2/evaluation/run_phase5.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/evaluation/run_phase5.py): Separately records `thr_val_f1_raw`, `raw_f1_val_f1`, and `thr_val_f1` (calibrated) + `f1_val_f1` (calibrated).
-- [v2/tests/test_v2_phase5.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/tests/test_v2_phase5.py): Added `test_phase5_2_calibrated_threshold_consistency`.
+- `v2/models/churn_pipeline.py`: Added `threshold_val_f1_raw` to `CalibratedWrapper`; updated `train_five_churn_models` to compute `p_va_cal` and select `threshold_val_f1` on `p_va_cal`.
+- `v2/evaluation/run_phase5.py`: Separately records `thr_val_f1_raw`, `raw_f1_val_f1`, and `thr_val_f1` (calibrated) + `f1_val_f1` (calibrated).
+- `v2/tests/test_v2_phase5.py`: Added `test_phase5_2_calibrated_threshold_consistency`.
 
 ---
 
@@ -66,6 +66,6 @@ On `seed = 42` LightGBM (`isotonic`), aligning threshold selection to isotonic-c
 ---
 
 ## 5. Regression Tests & Integrity Verification
-- **Regression Test Added**: `test_phase5_2_calibrated_threshold_consistency` in [v2/tests/test_v2_phase5.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/tests/test_v2_phase5.py) — **PASSED**.
+- **Regression Test Added**: `test_phase5_2_calibrated_threshold_consistency` in `v2/tests/test_v2_phase5.py` — **PASSED**.
 - **Full V2 Test Suite**: `.\.venv\Scripts\python.exe -m pytest v2/tests/ -v` → **30 passed in 77.67s** (0 failures, 0 skipped).
 - **Preservation**: Phase 2 `target_windows` SHA-256 (`b6793e...`), Raw DB SHA-256 (`65CDB8...`), `ground_truth_v2.csv.gz`, `features_v2.csv.gz`, and V1 files remain untouched.

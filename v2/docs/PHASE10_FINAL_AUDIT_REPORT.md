@@ -25,7 +25,7 @@
 
 ## 2. UI Polish & Three-Minute Demo Readiness (Phase 10C)
 
-- Created [DEMO_SCRIPT.md](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/DEMO_SCRIPT.md) with timed segments (`0:00–3:00`), exact screens/actions, actual metrics (`25,000` customers, `16,648` high-risk, `$6,056,676` risk-weighted revenue, `$140,105` simulated recoverable net value, `1,840.7` simulated won-back, `33.7%` observed completion rate), and 8 judge Q&A answers.
+- Created `v2/DEMO_SCRIPT.md` with timed segments (`0:00–3:00`), exact screens/actions, actual metrics (`25,000` customers, `16,648` high-risk, `$6,056,676` risk-weighted revenue, `$140,105` simulated recoverable net value, `1,840.7` simulated won-back, `33.7%` observed completion rate), and 8 judge Q&A answers.
 - Polished `ChurnIntelligencePage.tsx` (`interval={0}` on Y-axis so all 12 global risk driver labels render) and `OverviewPage.tsx` (`angle={-12}` on action bar chart X-axis for crisp spacing).
 - Verified `npm run typecheck` (`tsc --noEmit`) and `npm run build` (`vite build`, `dist/assets/index-GH8SVGRT.js 670.83 kB` in `5.87s`).
 
@@ -33,7 +33,7 @@
 
 ## 3. Packaging & Fresh-Extraction Verification (Phases 10D & 10E)
 
-- Created [build_submission.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/build_submission.py) and [requirements_v2.txt](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/requirements_v2.txt).
+- Created `v2/build_submission.py` and `v2/requirements_v2.txt`.
 - Generated `servicepulse-ai-v2-submission.zip`: **`113` files, `14.45 MB` (`15,148,327 bytes`)** (`< 20 MB`).
   - Stages a serving-compacted copy of `servicepulse_v2_clean.db` (`VACUUM`ed, serving tables preserved) and latest-mature-window `features_v2.csv.gz` (`25,000` rows) plus precomputed `serving_curves_seed42.json`, leaving all original repository files untouched.
   - Excludes `node_modules/`, `.venv/`, `__pycache__/`, `.pytest_cache/`, `raw/`, `ground_truth_v2.csv.gz`, `.npz` files, and all V1 files.

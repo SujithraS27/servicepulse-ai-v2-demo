@@ -7,11 +7,11 @@
 
 ## 1. Root Cause
 
-In [v2/data_gen/ground_truth.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/data_gen/ground_truth.py), `compute_true_arm_probabilities` defines:
+In `v2/data_gen/ground_truth.py`, `compute_true_arm_probabilities` defines:
 - `p_complete[a] = p_book[a] * p_attend_given_book[a] * p_complete_given_attend[a]`
 - `p_skip[a] = 1.0 - p_complete[a]`
 
-However, in [v2/data_gen/simulator.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/data_gen/simulator.py):
+However, in `v2/data_gen/simulator.py`:
 1. **Out-of-window scheduled completions (~6.0%)**: When a customer books (`rng_event.random() < p_book[a]`), `sched_offset` is sampled inside `[-7, +27]` days with probability `0.94`, and inside `[+31, +38]` days (outside `[due_date - 7d, due_date + 30d]`) with probability `0.06`.
 2. **Walk-in rescues (~0.3 pp)**: Over the 31-month horizon, `12%` of vehicles generate an unscheduled walk-in RO (`appt_id IS NULL`), which occasionally (`~0.3%` of mature windows) lands inside `[due_date - 7d, due_date + 30d]` and turns `skip` to `False` even without an in-window appointment.
 3. **Realized `skip` derivation**: `target_windows.skip` is derived strictly from completed ROs whose close date falls inside `[due_date - 7 days, due_date + 30 days]`.
@@ -68,7 +68,7 @@ Notice that `true_p_comp` matches `obs_appt_comp` within `0.001–0.005` on ever
 
 Implemented the approved exact formula:
 `p_skip[a] = (1.0 - P_IN_WINDOW_SCHEDULE * p_complete[a]) * (1.0 - p_walkin_in_window)`
-with `P_IN_WINDOW_SCHEDULE = 0.94` shared in [v2/config.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/config.py), [v2/data_gen/ground_truth.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/data_gen/ground_truth.py), and [v2/data_gen/simulator.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/data_gen/simulator.py).
+with `P_IN_WINDOW_SCHEDULE = 0.94` shared in `v2/config.py`, `v2/data_gen/ground_truth.py`, and `v2/data_gen/simulator.py`.
 
 ### Post-Correction `seed = 42` Results (`135,149` mature windows, 99.9% Customer-Clustered Bootstrap CI)
 

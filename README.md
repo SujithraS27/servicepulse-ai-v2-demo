@@ -261,6 +261,32 @@ python -m pytest v2/tests -v
 
 ---
 
+## Changes from the Submitted Deck
+
+### A. Action selection
+The submitted deck proposed a rule-based signal-to-action selector. The implemented prototype uses uplift estimates and net-value-based action selection rather than the full proposed rule-based signal-to-action table. The complete signal-to-action table—including manager call for price surprise or delay, one-tap rescheduling for repeat cancellers, and inspection-photo re-offer—remains a roadmap item, not an implemented capability.
+
+### B. Risk bands
+The implemented prototype uses the following churn risk thresholds:
+- **Low:** below 45%.
+- **Medium:** 45% to below 65%.
+- **High:** 65% or above.
+
+Note: The submitted deck proposed different thresholds (below 30%, 30–65%, and above 65%).
+
+### C. Net-value reminder behaviour
+When the estimated net value of an intervention is less than or equal to zero (`NV <= 0`), the system retains the standard reminder (`reminder`) rather than recommending a negative-value intervention.
+
+### D. Roadmap items (Planned, Not Implemented)
+- Role-based authentication and access control.
+- Full signal-to-action rule table.
+- CRM integration and advisor task routing.
+- Automated outcomes-back integration from real dealerships.
+- Customer-level KPI panels for wallet share, declined-work conversion, opt-outs and satisfaction.
+- Days-to-due risk curves and recommended contact timing windows.
+
+---
+
 ## 14. Limitations, Risks & Planned Roadmap
 
 - **Current Status**: Hackathon prototype / research & engineering demonstration — **not production-ready** and **not externally validated on real dealership DMS data**.

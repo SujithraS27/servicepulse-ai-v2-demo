@@ -42,8 +42,7 @@ export const GovernancePage: React.FC = () => {
   const loadSample = async () => {
     setError(null);
     try {
-      const apiBase = import.meta.env.VITE_API_BASE ?? "/api/v2";
-      const res = await fetch(`${apiBase}/data-quality/sample-csv`);
+      const res = await fetch("/api/v2/data-quality/sample-csv");
       const txt = await res.text();
       setCsvText(txt);
     } catch (e) {
@@ -244,6 +243,18 @@ export const GovernancePage: React.FC = () => {
           </div>
         </Card>
       </div>
+
+      {/* Pilot-Phase Roadmap */}
+      <Card className="p-5 space-y-2.5">
+        <h2 className="text-sm font-semibold text-slate-100">Pilot-Phase Roadmap (Planned, Not Implemented)</h2>
+        <p className="text-xs text-slate-300">
+          The current closed-loop simulation uses synthetic outcomes and does not learn from real dealership customers. The following capabilities are scoped for a future dealership pilot phase:
+        </p>
+        <ul className="list-disc pl-5 text-xs text-slate-300 space-y-1">
+          <li>Days-to-due risk estimation and contact-timing windows.</li>
+          <li>Real dealership outcome capture and feedback integration.</li>
+        </ul>
+      </Card>
     </div>
   );
 };

@@ -11,7 +11,7 @@ This audit was conducted strictly read-only. Zero Python files, tests, model art
 ---
 
 ## 3. Files & Artifacts Inspected
-- Source code: [v2/models/churn_pipeline.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/models/churn_pipeline.py), [v2/evaluation/metrics.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/evaluation/metrics.py), [v2/evaluation/v1_adapter.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/evaluation/v1_adapter.py), [v2/evaluation/run_phase5.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/evaluation/run_phase5.py), [v2/tests/test_v2_phase5.py](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/tests/test_v2_phase5.py).
+- Source code: `v2/models/churn_pipeline.py`, `v2/evaluation/metrics.py`, `v2/evaluation/v1_adapter.py`, `v2/evaluation/run_phase5.py`, `v2/tests/test_v2_phase5.py`.
 - Artifacts: `v2/artifacts/features/features_v2.csv.gz`, `v2/artifacts/models/churn_bundle_seed42.joblib`, `v2/artifacts/metrics/phase5_summary.json`, `phase5_per_seed.csv`, `phase5_calibration.csv`, `phase5_v1_v2_paired.csv`, `phase5_feature_importance.csv`.
 - Baselines: `v2/db/servicepulse_v2.db`, `v2/db/raw/servicepulse_v2_raw.db`, `v2/db/ground_truth_v2.csv.gz`.
 

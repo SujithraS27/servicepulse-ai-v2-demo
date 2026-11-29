@@ -9,7 +9,7 @@
   - FastAPI backend (`v2/backend/`) and 10-page React SaaS frontend (`v2/frontend/`).
 - **Simulated Data & Counterfactuals (Not Real Dealership Validation)**:
   - All 25,000 customers, 5 dealerships, repair orders, consent records, ground-truth booking/attendance probabilities, uplift segments, policy-replay net contribution, and recoverable revenue (`$140,105`) come from a synthetic simulator.
-  - Synthetic uplift and policy replay are **not** causal proof of real-world dealership ROI; external validation requires the live 10% randomized pilot described in [PILOT_VALIDATION_PLAN.md](file:///C:/Users/sujit/.gemini/antigravity/scratch/servicepulse-ai/v2/PILOT_VALIDATION_PLAN.md).
+  - Synthetic uplift and policy replay are **not** causal proof of real-world dealership ROI; external validation requires the live 10% randomized pilot described in [PILOT_VALIDATION_PLAN.md](../PILOT_VALIDATION_PLAN.md).
 
 ## 2. What Could Go Wrong? (Risks & Practical Mitigations)
 | Risk | Practical Mitigation |
