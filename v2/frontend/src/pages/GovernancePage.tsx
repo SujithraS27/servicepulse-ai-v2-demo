@@ -260,7 +260,7 @@ export const GovernancePage: React.FC = () => {
           The current prototype demonstrates the architecture and promotion safeguards; these operational integrations require a real dealership pilot.
         </p>
         <p className="text-xs text-cyan-300">
-          See Pilot Design for the planned shadow-mode and randomised 90:10 test.
+          See Pilot Design for the planned randomised 90:10 test design.
         </p>
       </Card>
     </div>

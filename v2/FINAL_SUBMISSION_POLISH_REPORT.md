@@ -13,16 +13,15 @@
 5. **Database Schema Wording**:
    - Inspected `servicepulse_v2_clean.db` inside `servicepulse-ai-v2-submission.zip`: confirmed **8 tables populated** (`contact_preference_events`: `28,805`, `customers`: `25,000`, `dealerships`: `5`, `payments_invoices`: `53,539`, `repair_orders`: `55,297`, `service_advisors`: `35`, `service_lines`: `104,443`, `vehicles`: `27,486`) out of the 14-table ORM schema.
    - Updated both `GovernancePage.tsx` and `v2/README.md` to exact wording: `"14-table schema; 8 tables populated in this submission package."`
-6. **DEMO_SCRIPT.md & Documentation Organization**:
-   - Updated `v2/DEMO_SCRIPT.md` with Overview 1,000-customer funnel, Precision@k/Lift@k, T-learner vs. X-learner, business-cost sensitivity, and Data Quality messy-CSV replay.
-   - Kept `README.md`, `DEMO_SCRIPT.md`, `DEMO_SCRIPT_60S.md`, `PILOT_VALIDATION_PLAN.md`, and `FINAL_SUBMISSION_POLISH_REPORT.md` at `v2/` root; moved all 29 detailed phase/audit/supporting `.md` reports into `v2/docs/`, updated `v2/README.md` links (`9` links checked, `0` missing), and updated `v2/build_submission.py`.
+6. **Documentation Organization**:
+   - Kept `README.md`, `PILOT_VALIDATION_PLAN.md`, and `FINAL_SUBMISSION_POLISH_REPORT.md` at `v2/` root; moved all 29 detailed phase/audit/supporting `.md` reports into `v2/docs/`, updated `v2/README.md` links, and updated `v2/build_submission.py`.
 
 ## 2. Files Changed
 - `v2/frontend/src/pages/ModelPerformancePage.tsx`
 - `v2/frontend/src/pages/ExperimentsPage.tsx`
 - `v2/frontend/src/pages/GovernancePage.tsx`
 - `v2/tests/test_v2_submission.py`
-- `v2/README.md`, `v2/DEMO_SCRIPT.md`, `v2/build_submission.py`
+- `v2/README.md`, `v2/build_submission.py`
 - Organized `v2/docs/*.md` (29 files moved cleanly without deletion)
 
 ## 3. Verification Results

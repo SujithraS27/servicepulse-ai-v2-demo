@@ -198,6 +198,9 @@ export const PilotDesignPage: React.FC = () => {
 
         <div className="rounded bg-navy-950/70 border border-navy-700/60 p-3 text-xs text-slate-300 space-y-1">
           <div>
+            <strong>Primary Endpoint:</strong> service completion within 30 days after the due date.
+          </div>
+          <div>
             <strong>Formula:</strong> {data.sample_size.formula_name}.
           </div>
           <div>

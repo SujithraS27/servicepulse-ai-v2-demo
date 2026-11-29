@@ -70,7 +70,7 @@ v2/
 ├── features/                          # point_in_time.py (6 families, 59 predictors)
 ├── models/                            # churn_pipeline.py, uplift_pipeline.py
 ├── frontend/                          # React 18 + Vite + TypeScript + Tailwind + Recharts
-├── tests/                             # 65 pytest tests (19 submission/runtime + 46 phase research tests)
+├── tests/                             # 87 pytest tests (19 submission/runtime + 46 phase research + 18 closed-loop + 2 worklist + 2 pilot design)
 └── docs/                              # Detailed Phase 2–11 audit & evaluation reports
 ```
 
@@ -261,7 +261,7 @@ Verifies database schema and serving data (`8` populated tables), model loading 
 .\.venv\Scripts\python.exe -m pytest v2\tests\test_v2_submission.py v2\tests\test_v2_phase9a.py v2\tests\test_v2_phase9b.py -v
 ```
 
-### 2. Full Development / Research Test Suite (65 tests — full development workspace)
+### 2. Full Development / Research Test Suite (87 tests — full development workspace)
 Requires the uncompacted research databases (`v2/db/servicepulse_v2.db`, `v2/db/raw/servicepulse_v2_raw.db`, `v2/db/ground_truth_v2.csv.gz`), full `135,149`-row `features_v2.csv.gz`, and intermediate `.npz`/`.png` evaluation artifacts excluded from the `< 20 MB` submission ZIP (all regenerable from the included `v2/data_gen`, `v2/data_quality`, `v2/features`, `v2/models`, and `v2/evaluation` scripts):
 ```powershell
 .\.venv\Scripts\python.exe -m pytest v2\tests -v
@@ -301,7 +301,7 @@ When the estimated net value of an intervention is less than or equal to zero (`
 - Customer-level KPI panels for wallet share, declined-work conversion, opt-outs and satisfaction.
 - Contact-timing recommendations, days-to-due risk curves, and additional operational KPI monitoring.
 
-- **Pilot Design & Planned Progression (`Pilot Design` page, `GET /api/v2/pilot-design`):** Planning demonstration only (no dealership pilot has been conducted). Using the `33.7%` baseline service-completion rate, `90:10` unequal allocation, `5%` two-sided significance, and `80%` power, the two-proportion z-test estimates **`22,224`** customers (`20,001` treatment; `2,223` holdout) for `+3 pp` and **`8,117`** customers (`7,305` treatment; `812` holdout) for `+5 pp`. Planned progression: **shadow mode → randomised 90:10 test → closed-loop learning using real pilot outcomes**, subject to safeguards and validation.
+- **Pilot Design & Planned Progression (`Pilot Design` page, `GET /api/v2/pilot-design`):** Planning demonstration only (no dealership pilot has been conducted). Using the `33.7%` baseline rate for the primary endpoint (`service completion within 30 days after the due date`), `90:10` unequal allocation, `5%` two-sided significance, and `80%` power, the two-proportion z-test estimates **`22,224`** customers (`20,001` treatment; `2,223` holdout) for `+3 pp` and **`8,117`** customers (`7,305` treatment; `812` holdout) for `+5 pp`. Planned progression: **shadow mode → randomised 90:10 test → closed-loop learning using real pilot outcomes**, subject to safeguards and validation.
 
 ## 15. Implementation Scope & Deck Alignment Notes
 

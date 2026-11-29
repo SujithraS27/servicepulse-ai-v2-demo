@@ -15,7 +15,7 @@
 - **Randomization Unit**: Customer-level (clustered by `customer_id` / household to prevent cross-vehicle contamination).
 - **Holdout / Control**: **10% randomized control group** (receiving standard baseline reminder only), subject to dealer approval and pre-pilot statistical power analysis.
 - **Measurement Window**: **2-week initial measurement window** for booking conversion, with a **45-day follow-up** to capture completed service attendance (`[due_date - 7d, due_date + 30d]`).
-- **Primary KPI**: Incremental completed service bookings and incremental contribution margin net of discount & contact costs.
+- **Primary KPI / Endpoint**: `service completion within 30 days after the due date` (`[due_date - 7d, due_date + 30d]`) and incremental contribution margin net of discount & contact costs.
 - **Secondary KPIs**: Booking conversion rate, show-up/attendance rate, cancellation rate, contact cost, discount cost, opt-out rate, and advisor call utilization.
 
 ## 3. Stopping Rules & Contamination Controls

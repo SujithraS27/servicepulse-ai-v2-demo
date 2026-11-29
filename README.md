@@ -241,7 +241,7 @@ Verifies serving DB schema (`8` populated tables in compact package), model load
 python -m pytest v2/tests/test_v2_submission.py v2/tests/test_v2_phase9a.py v2/tests/test_v2_phase9b.py -v
 ```
 
-### Full Development / Research Test Suite (65 Tests — Full Research Workspace)
+### Full Development / Research Test Suite (87 Tests — Full Research Workspace)
 Verifies Phase 2–8.3 synthetic generation, data-quality injection, point-in-time feature reproducibility, multi-seed churn/uplift training, and paired V1-vs-V2 audits (requires full uncompacted research DBs, `135,149`-row `features_v2.csv.gz`, and `.npz`/`.png` evaluation artifacts regenerable via `v2/data_gen`, `v2/data_quality`, `v2/features`, `v2/models`, and `v2/evaluation`):
 ```bash
 python -m pytest v2/tests -v
@@ -285,7 +285,7 @@ When the estimated net value of an intervention is less than or equal to zero (`
 - Customer-level KPI panels for wallet share, declined-work conversion, opt-outs and satisfaction.
 - Contact-timing recommendations, days-to-due risk curves, and additional operational KPI monitoring.
 
-- **Pilot Design & Planned Progression (`Pilot Design` page, `GET /api/v2/pilot-design`):** Planning demonstration only (no dealership pilot has been conducted). Using the `33.7%` baseline service-completion rate, `90:10` unequal allocation, `5%` two-sided significance, and `80%` power, the two-proportion z-test estimates **`22,224`** customers (`20,001` treatment; `2,223` holdout) for `+3 pp` and **`8,117`** customers (`7,305` treatment; `812` holdout) for `+5 pp`. Planned progression: **shadow mode → randomised 90:10 test → closed-loop learning using real pilot outcomes**, subject to safeguards and validation.
+- **Pilot Design & Planned Progression (`Pilot Design` page, `GET /api/v2/pilot-design`):** Planning demonstration only (no dealership pilot has been conducted). Using the `33.7%` baseline rate for the primary endpoint (`service completion within 30 days after the due date`), `90:10` unequal allocation, `5%` two-sided significance, and `80%` power, the two-proportion z-test estimates **`22,224`** customers (`20,001` treatment; `2,223` holdout) for `+3 pp` and **`8,117`** customers (`7,305` treatment; `812` holdout) for `+5 pp`. Planned progression: **shadow mode → randomised 90:10 test → closed-loop learning using real pilot outcomes**, subject to safeguards and validation.
 
 ---
 
